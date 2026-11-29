@@ -18,6 +18,7 @@ export const brands: Brand[] = load('brands.json');
 export const industries: Industry[] = load('industries.json');
 export const lenders: Lender[] = load('lenders.json');
 export const states: State[] = load('states.json');
+export const directory: any[] = load('directory.json');
 export const summary: any = load('summary.json');
 export const manifest: any = load('manifest.json');
 export const brandsCsv: string = fs.readFileSync(path.join(DIR, 'brands.csv'), 'utf-8');

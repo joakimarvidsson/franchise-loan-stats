@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import TableTools from '../../components/TableTools.astro';
+import { directory, summary, asof } from '../../lib/data';
+import { url } from '../../lib/site';
+import { fmtInt, fmtDate } from '../../lib/format';
+const list = [...directory].sort((a, b) => (b.listed_since ?? '').localeCompare(a.listed_since ?? '') || a.name.localeCompare(b.name));
+const withRecord = directory.filter((d) => d.slug).length;
+const latest = directory.reduce((m, d) => (d.listed_since && d.listed_since > m ? d.listed_since : m), '');
+const recentCut = new Date(new Date(latest + 'T00:00:00Z').getTime() - 90 * 86400000).toISOString().slice(0, 10);
+const recentCount = directory.filter((d) => d.listed_since && d.listed_since >= recentCut).length;
+---
+<Base title="SBA Franchise Directory: every listed brand and its loan record" description={`All ${fmtInt(directory.length)} brands on the SBA Franchise Directory, with the date each was listed and a link to its SBA 7(a) loan record where one exists. Data as of ${fmtDate(asof)}.`} crumbs={[{ name: 'Directory' }]}>
+  <h1>SBA Franchise Directory: every listed brand</h1>
+  <p class="lede">The SBA keeps a directory of franchise brands whose agreements it has reviewed for 7(a) eligibility. This page lists all {fmtInt(directory.length)} entries, newest first. {fmtInt(withRecord)} of them have SBA 7(a) loans on file that we report on; for the rest there is no loan record to show yet, and we do not publish a page for them.</p>
+  <p class="small">Being listed is an eligibility step. It is not a rating of the brand, and it says nothing about how loans to that brand turned out. {fmtInt(recentCount)} entries were listed in the 90 days up to the latest listing ({fmtDate(latest)}).</p>
+  <div class="controls" data-controls-for="directory-table">
+    <label>Brand name<input type="search" data-q data-param="q" placeholder="Type to filter" /></label>
+    <label>Loan record
+      <select data-f="rec" data-param="record"><option value="">Any</option><option value="y">Has SBA loans on file</option><option value="n">None on file</option></select>
+    </label>
+    <label>Listed
+      <select data-f="new" data-param="new"><option value="">Any time</option><option value="y">Newest 90 days</option></select>
+    </label>
+  </div>
+  <p class="small"><span data-count-for="directory-table">{fmtInt(list.length)}</span> entries shown. Click a column heading to sort.</p>
+  <div class="table-wrap">
+    <table id="directory-table" data-table>
+      <thead>
+        <tr>
+          <th data-sort="name" data-type="text">Brand</th>
+          <th data-sort="since" data-type="text" data-first="desc" aria-sort="descending">Listed since</th>
+          <th data-sort="ad" data-first="desc">SBA 7(a) loans on file</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((d) => (
+          <tr data-q={d.name.toLowerCase()} data-name={d.name.toLowerCase()} data-since={d.listed_since ?? ''} data-ad={d.disbursed}
+              data-rec={d.slug ? 'y' : 'n'} data-new={d.listed_since && d.listed_since >= recentCut ? 'y' : 'n'}>
+            <td>{d.slug ? <a href={url(`/brands/${d.slug}/`)}>{d.name}</a> : d.name}</td>
+            <td>{d.listed_since ? fmtDate(d.listed_since) : '—'}</td>
+            <td>{d.slug ? fmtInt(d.disbursed) : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Source: SBA Franchise Directory, as published by the SBA; loan counts from the SBA 7(a) loan file as of {fmtDate(asof)}. A dash means no loans are coded to that listing, which can also happen when a brand's loans were recorded under a different name. This site is not affiliated with the SBA. <a href={url('/methodology/')}>Methodology</a>.</p>
+  <TableTools />
+</Base>
