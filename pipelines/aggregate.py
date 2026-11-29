@@ -99,6 +99,25 @@ def load_directory(xlsx: Path) -> dict[str, dict]:
     return out
 
 
+def build_directory_list(directory: dict[str, dict], brands: dict[str, dict]) -> list[dict]:
+    """Every brand on the SBA Franchise Directory, with a link to its record where one exists.
+
+    Only fields the directory itself states, plus the slug and disbursed-loan count of our brand page when
+    the directory code maps to one. No rate is repeated here: the brand page owns the statistics."""
+    by_code = {b["directory"]["code"]: b for b in brands.values() if b.get("directory", {}).get("code")}
+    rows = []
+    for code, d in directory.items():
+        b = by_code.get(code)
+        rows.append({
+            "code": code, "name": B.display_name(d["brand"], {}), "listed_since": d["listed_since"],
+            "ftc": d["ftc"], "certified": d["certified"],
+            "slug": b["slug"] if b else None,
+            "disbursed": b["all"]["disbursed"] if b else 0,
+        })
+    rows.sort(key=lambda r: (r["name"].lower(), r["code"]))
+    return rows
+
+
 def _rate(k: int, n: int) -> dict | None:
     if not n:
         return None
@@ -591,5 +610,6 @@ def build(csv_paths: list[Path], directory_xlsx: Path, asof: date, db_path: str 
         "industries": sorted(industries.values(), key=lambda i: i["slug"]),
         "lenders": sorted(lenders.values(), key=lambda l: l["slug"]),
         "states": sorted(states.values(), key=lambda s: s["code"]),
+        "directory": build_directory_list(directory, brands),
         "summary": summary,
     }

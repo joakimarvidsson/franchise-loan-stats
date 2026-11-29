@@ -77,6 +77,6 @@ const jsonLd = [
   {newDir.length > 0 && (<>
     <h2>Newest on the SBA Franchise Directory</h2>
     <ul class="pill-list">{newDir.map((d: any) => <li>{d.slug ? <a href={url(`/brands/${d.slug}/`)}>{d.name}</a> : <a>{d.name}</a>} </li>)}</ul>
-    <p class="small muted">Brands with the most recent directory start dates. Most have no SBA loan history yet.</p>
+    <p class="small muted">Brands with the most recent directory start dates. Most have no SBA loan history yet. <a href={url('/directory/')}>See the full directory</a>.</p>
   </>)}
 </Base>

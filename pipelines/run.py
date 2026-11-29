@@ -96,7 +96,7 @@ def publish(out: dict, manifest: dict) -> dict:
     """Write staging, then promote. Called only after validation has passed."""
     st = c.STAGING
     st.mkdir(parents=True, exist_ok=True)
-    for name in ("brands", "industries", "lenders", "states"):
+    for name in ("brands", "industries", "lenders", "states", "directory"):
         c.write_json(st / f"{name}.json", out[name], compact=True)
     c.write_json(st / "summary.json", out["summary"])
     c.write_json(st / "manifest.json", manifest)

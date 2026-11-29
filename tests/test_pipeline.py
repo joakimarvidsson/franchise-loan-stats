@@ -264,3 +264,20 @@ def test_no_rate_is_published_below_the_minimum_sample():
             assert b["seasoned"]["rate"] is None and "rank" not in b
         if b["seasoned"]["tier"] != "rated":
             assert "rank" not in b
+
+
+def test_published_directory_list_is_consistent():
+    p = ROOT / "data" / "published"
+    if not (p / "directory.json").exists():
+        pytest.skip("no published directory in this checkout")
+    rows = json.loads((p / "directory.json").read_text())
+    brands = {b["slug"]: b for b in json.loads((p / "brands.json").read_text())}
+    summ = json.loads((p / "summary.json").read_text())
+    assert len(rows) == summ["counts"]["directory_brands"]
+    assert len({r["code"] for r in rows}) == len(rows)
+    for r in rows:
+        assert set(r) == {"code", "name", "listed_since", "ftc", "certified", "slug", "disbursed"}  # no statistics beyond a count
+        if r["slug"]:
+            assert r["disbursed"] == brands[r["slug"]]["all"]["disbursed"]
+        else:
+            assert r["disbursed"] == 0
