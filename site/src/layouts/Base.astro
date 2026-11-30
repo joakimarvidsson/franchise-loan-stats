@@ -10,10 +10,11 @@ interface Props {
   crumbs?: { name: string; href?: string }[];
   jsonLd?: object[];
   noindex?: boolean;
+  bareTitle?: boolean;
 }
-const { title, description, crumbs = [], jsonLd = [], noindex = false } = Astro.props;
+const { title, description, crumbs = [], jsonLd = [], noindex = false, bareTitle = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const fullTitle = bareTitle || title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const nav = [
   ['Brands', '/brands/'],
   ['Rankings', '/rankings/'],
