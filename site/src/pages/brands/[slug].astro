@@ -64,7 +64,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={brandTitle(b)} description={brandDescription(b)} crumbs={[{ name: 'Brands', href: '/brands/' }, { name: b.name }]} jsonLd={jsonLd}>
+<Base title={brandTitle(b)} bareTitle description={brandDescription(b)} crumbs={[{ name: 'Brands', href: '/brands/' }, { name: b.name }]} jsonLd={jsonLd}>
   <h1>{b.name} franchise: SBA loan record</h1>
   <p class="lede">{brandSummary(b, franchiseRate)}</p>
 

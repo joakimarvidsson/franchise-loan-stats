@@ -44,7 +44,7 @@ export function brandSummary(b: any, franchiseRate: Rate): string {
 }
 
 export function brandTitle(b: any): string {
-  return `${b.name} franchise: SBA loan charge-off rate and lending history`;
+  return `${b.name} franchise SBA loans: charge-off rate and history`;
 }
 
 export function brandDescription(b: any): string {
