@@ -333,6 +333,24 @@ def build(csv_paths: list[Path], directory_xlsx: Path, asof: date, db_path: str 
             "_lenders": ind_lenders.get(name, []), "_brands": ind_brands.get(name, []),
         }
 
+    # Franchise-coded versus not franchise-coded loans in each industry, seasoned cohort only.
+    # "Franchise-coded" means the lender recorded an SBA franchise code and name on the loan.
+    split_acc: dict[str, dict[str, tuple[int, int]]] = defaultdict(dict)
+    for r in rows(
+        f"""select ind, (fname is not null) as fr,
+                   count(*) filter (where disb) as d,
+                   count(*) filter (where status='CHGOFF') as co
+            from loans where ind is not null and fy between {s_lo} and {s_hi} group by 1,2"""
+    ):
+        split_acc[r["ind"]]["franchise" if r["fr"] else "non_franchise"] = (r["d"], r["co"])
+    for name, ind in industries.items():
+        block = {}
+        for side in ("franchise", "non_franchise"):
+            d, co = split_acc.get(name, {}).get(side, (0, 0))
+            block[side] = {"disbursed": d, "charged_off": co,
+                           "rate": _rate(co, d) if d >= LIMITED_MIN else None, "tier": _tier(d)}
+        ind["seasoned_split"] = block
+
     # ---- brands ------------------------------------------------------------------------
     brand_rows = {m["brand"]: m for m in rows(f"select brand, {METRICS} from fl group by 1")}
     by_year = defaultdict(list)

@@ -13,6 +13,9 @@ const s = i.seasoned, r = i.recent, a = i.all;
 const win = fyRange(s.from_fy, s.to_fy);
 const allRate = summary.all_7a.seasoned.rate;
 const cmp = compareRates(s.rate, allRate);
+const sp = i.seasoned_split;
+const showSplit = !!sp && sp.franchise.disbursed >= 30 && sp.non_franchise.disbursed >= 30 && sp.franchise.rate && sp.non_franchise.rate;
+const splitCmp = showSplit ? compareRates(sp.franchise.rate, sp.non_franchise.rate) : 'unknown';
 const years = i.by_year.filter((y: any) => y.disbursed > 0);
 const desc = `${fmtPct(s.rate.pct)} of ${fmtInt(s.disbursed)} SBA 7(a) loans to ${i.name} businesses approved in ${win} were charged off. Loans by year, typical loan size and rate, most active lenders and franchise brands.`;
 ---
@@ -30,6 +33,15 @@ const desc = `${fmtPct(s.rate.pct)} of ${fmtInt(s.disbursed)} SBA 7(a) loans to 
     { label: 'All SBA 7(a) loans', rate: allRate, n: summary.all_7a.seasoned.disbursed },
     { label: 'All franchise-coded loans', rate: summary.franchise.seasoned.rate, n: summary.franchise.seasoned.disbursed },
   ]} />
+  {showSplit && (<>
+    <h2>Franchise-coded loans compared with other loans in {i.name}</h2>
+    <p>Of the {fmtInt(s.disbursed)} loans above, {fmtInt(sp.franchise.disbursed)} carry an SBA franchise code and {fmtInt(sp.non_franchise.disbursed)} do not. The charge-off rate was {fmtRate(sp.franchise.rate)} for franchise-coded loans (95% interval {fmtInterval(sp.franchise.rate)}) and {fmtRate(sp.non_franchise.rate)} for the others ({fmtInterval(sp.non_franchise.rate)}). The franchise-coded rate is {comparePhrase(splitCmp)} the rate for loans without a franchise code{splitCmp === 'similar' ? '; the intervals overlap' : ''}.</p>
+    <RateBars rows={[
+      { label: 'Franchise-coded loans', rate: sp.franchise.rate, n: sp.franchise.disbursed, me: true },
+      { label: 'Loans without a franchise code', rate: sp.non_franchise.rate, n: sp.non_franchise.disbursed },
+    ]} />
+    <p class="small muted">Loans approved {win}. A loan is franchise-coded when the lender recorded an SBA franchise code and name; some franchised businesses may be missing a code. The two groups differ in loan size, lender and borrower, so this is not a measure of whether franchising causes a different outcome. <a href={url('/methodology/')}>Methodology</a>.</p>
+  </>)}
   <PartnerSlot placement="industry" />
   <h2>Loans by approval year</h2>
   <CohortChart years={years} label={`${i.name}: disbursed SBA 7(a) loans by approval fiscal year and outcome`} />
