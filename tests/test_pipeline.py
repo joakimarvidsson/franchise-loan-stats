@@ -223,6 +223,15 @@ def test_industry_and_summary(built):
     assert s["non_franchise"]["seasoned"]["disbursed"] == 20
 
 
+def test_industry_franchise_split_adds_up(built):
+    for i in built["industries"]:
+        sp = i["seasoned_split"]
+        assert sp["franchise"]["disbursed"] + sp["non_franchise"]["disbursed"] == i["seasoned"]["disbursed"]
+        assert sp["franchise"]["charged_off"] + sp["non_franchise"]["charged_off"] == i["seasoned"]["charged_off"]
+        for side in sp.values():
+            assert (side["rate"] is None) == (side["disbursed"] < 10)
+
+
 # ---------------------------------------------------------------- validation gates
 def _published():
     p = ROOT / "data" / "published"
