@@ -48,6 +48,7 @@ const c = summary.counts, t = summary.thresholds;
 
     <h2>Industries</h2>
     <p>Industry pages cover every 7(a) loan, franchise or not, grouped by the NAICS industry title in the file. Where a NAICS revision changed a code but kept the title, the codes are combined.</p>
+    <p>Where an industry has at least {t.rated_min} seasoned loans with an SBA franchise code and at least {t.rated_min} without one, its page also compares the two groups, each with a 95% interval. A loan counts as franchise-coded when the lender recorded an SBA franchise code and name, so franchised businesses that were not coded are in the other group. We call the franchise-coded rate higher or lower only when the intervals do not overlap. The groups differ in loan size, lender and borrower, so the comparison describes the record and does not show that franchising changes outcomes.</p>
 
     <h2>What the numbers cannot tell you</h2>
     <ul>
