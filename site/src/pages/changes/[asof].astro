@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { changeEditions, brandBySlug, asof } from '../../lib/data';
+import { url } from '../../lib/site';
+import { fmtInt, fmtPct, fmtInterval, fmtDate } from '../../lib/format';
+export function getStaticPaths() {
+  return changeEditions.map((c, i) => ({ params: { asof: c.to }, props: { c, newer: changeEditions[i - 1] ?? null, older: changeEditions[i + 1] ?? null } }));
+}
+const { c, newer, older } = Astro.props;
+const isLatest = c.to === asof;
+const added = c.new_chargeoffs.reduce((n: number, x: any) => n + x.added, 0);
+const rateOf = (slug: string) => {
+  const b: any = brandBySlug.get(slug);
+  return b && b.seasoned && b.seasoned.rate ? b.seasoned : null;
+};
+const title = `SBA franchise loan changes, ${fmtDate(c.from)} to ${fmtDate(c.to)}`;
+const desc = `What changed in SBA 7(a) loans to franchise brands between the ${fmtDate(c.from)} and ${fmtDate(c.to)} SBA data releases: ${fmtInt(c.new_chargeoffs.length)} brands with new charge-offs, ${fmtInt(c.newly_rated.length)} newly rated, ${fmtInt(c.new_brands.length)} added.`;
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: c.to, description: desc }];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Data', href: '/data/' }, { name: `Changes to ${fmtDate(c.to)}` }]} jsonLd={jsonLd}>
+  <h1>SBA franchise loan changes to {fmtDate(c.to)}</h1>
+  <p class="lede">The SBA republishes its 7(a) loan file each quarter. Between the release with data as of {fmtDate(c.from)} and the one as of {fmtDate(c.to)}, the file recorded {fmtInt(added)} more charged-off loans across {fmtInt(c.new_chargeoffs.length)} franchise brands. {fmtInt(c.newly_rated.length)} brands reached enough seasoned loans to be rated, and {fmtInt(c.new_brands.length)} brands appeared for the first time.</p>
+  {!isLatest && <p class="small">This is an earlier edition. Brand pages show the current data, which may differ from the figures at the time.</p>}
+
+  <h2>New charge-offs by brand</h2>
+  {c.new_chargeoffs.length === 0 ? <p>No brand recorded new charge-offs between these releases.</p> : (
+    <div class="table-wrap"><table>
+      <thead><tr><th>Brand</th><th>Charge-offs added</th><th>Charged-off loans, all years</th>{isLatest && <th>Seasoned charge-off rate now</th>}</tr></thead>
+      <tbody>{c.new_chargeoffs.map((x: any) => { const s = isLatest ? rateOf(x.slug) : null; return (
+        <tr><td>{brandBySlug.has(x.slug) ? <a href={url(`/brands/${x.slug}/`)}>{x.name}</a> : x.name}</td><td>+{fmtInt(x.added)}</td><td>{fmtInt(x.total)}</td>{isLatest && <td>{s ? `${fmtPct(s.rate.pct)} (${fmtInterval(s.rate)})` : '—'}</td>}</tr>
+      ); })}</tbody>
+    </table></div>
+  )}
+  {c.new_chargeoffs.length >= 200 && <p class="small">The 200 brands with the most added charge-offs are listed.</p>}
+
+  <h2>Newly rated brands</h2>
+  {c.newly_rated.length === 0 ? <p>No brand crossed the rating threshold in this release.</p> : (
+    <ul class="pill-list">{c.newly_rated.map((x: any) => <li>{brandBySlug.has(x.slug) ? <a href={url(`/brands/${x.slug}/`)}>{x.name}</a> : <a>{x.name}</a>}</li>)}</ul>
+  )}
+
+  <h2>Brands added</h2>
+  {c.new_brands.length === 0 ? <p>No new brands in this release.</p> : (
+    <ul class="pill-list">{c.new_brands.map((x: any) => <li>{brandBySlug.has(x.slug) ? <a href={url(`/brands/${x.slug}/`)}>{x.name}</a> : <a>{x.name}</a>}</li>)}</ul>
+  )}
+
+  <div class="note"><p class="small">Counts compare two SBA 7(a) FOIA releases brand by brand. A charge-off appears in the release in which the SBA first records it, which can be months after the borrower stopped paying, so a quarter's count reflects reporting as well as events. Brand merges made between releases can move loans between brands. Rates use the seasoned cohort described in the <a href={url('/methodology/')}>methodology</a>.</p>
+  <p class="small">{newer && <a href={url(`/changes/${newer.to}/`)}>Newer edition ({fmtDate(newer.to)})</a>}{newer && older && ' · '}{older && <a href={url(`/changes/${older.to}/`)}>Earlier edition ({fmtDate(older.to)})</a>} · <a href={url('/data/')}>Download the data</a></p></div>
+</Base>

@@ -26,6 +26,15 @@ export const changes: any = fs.existsSync(path.join(CHANGES, 'latest.json'))
   ? JSON.parse(fs.readFileSync(path.join(CHANGES, 'latest.json'), 'utf-8'))
   : null;
 
+/** Quarterly change editions: one per SBA data date that has a previous snapshot to compare with. Newest first. */
+export const changeEditions: any[] = fs.existsSync(CHANGES)
+  ? fs.readdirSync(CHANGES)
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(CHANGES, f), 'utf-8')))
+      .filter((c) => c && c.from && c.to && c.from !== c.to)
+      .sort((a, b) => (a.to < b.to ? 1 : -1))
+  : [];
+
 export const brandBySlug = new Map<string, Brand>(brands.map((b) => [b.slug, b]));
 export const stateByCode = new Map<string, State>(states.map((s) => [s.code, s]));
 export const rated: Brand[] = brands
