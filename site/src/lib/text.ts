@@ -1,4 +1,4 @@
-import { fmtInt, fmtPct, fmtInterval, fyRange, plural } from './format';
+import { fmtInt, fmtPct, fmtUsd, fmtInterval, fyRange, plural } from './format';
 
 type Rate = { pct: number; lo: number; hi: number } | null;
 
@@ -53,6 +53,33 @@ export function brandDescription(b: any): string {
     return `${fmtInt(s.charged_off)} of ${fmtInt(s.disbursed)} SBA 7(a) loans to ${b.name} franchisees (${fyRange(s.from_fy, s.to_fy)}) were charged off: ${fmtPct(s.rate.pct)}. Loans by year, top lenders, typical loan size and industry comparison.`;
   }
   return `SBA 7(a) lending history for ${b.name} franchisees: ${fmtInt(b.all.disbursed)} disbursed loans since FY${b.all.first_fy}, outcomes by year, lenders and typical loan size.`;
+}
+
+/** Lender name without legal-form suffixes, as people search for it ("PNC Bank", not "PNC Bank, National Association"). */
+export function lenderShortName(name: string): string {
+  const short = name
+    .replace(/,?\s+(National Association|N\.A\.)$/i, '')
+    .replace(/,?\s+(LLC|L\.L\.C\.|Inc\.?)$/i, '')
+    .trim();
+  return short || name;
+}
+
+/** Short name, unless another lender shares it (e.g. "Citizens Bank" and "Citizens Bank, National Association"). */
+export function lenderSearchName(l: any, all: any[] = []): string {
+  const short = lenderShortName(l.name);
+  const clash = all.some((o) => o.slug !== l.slug && lenderShortName(o.name) === short);
+  return clash ? l.name : short;
+}
+
+export function lenderTitle(l: any, all: any[] = []): string {
+  return `${lenderSearchName(l, all)} SBA loans: 7(a) lending record and franchise brands`;
+}
+
+export function lenderDescription(l: any, win: string, all: any[] = []): string {
+  const a = l.all, f = l.franchise;
+  let out = `${lenderSearchName(l, all)} made ${fmtInt(a.loans)} SBA 7(a) loans in ${win}, ${fmtInt(f.loans)} of them to franchisees of ${plural(f.brands, 'brand')}.`;
+  if (a.median_loan_recent) out += ` Median loan ${fmtUsd(a.median_loan_recent)}${a.median_rate_recent ? `, median initial rate ${a.median_rate_recent.toFixed(2)}%` : ''} (last five fiscal years).`;
+  return `${out} Brands, states and industries it lends to.`;
 }
 
 export const STATE_NAMES: Record<string, string> = {
