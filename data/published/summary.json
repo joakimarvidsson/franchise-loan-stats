@@ -54,7 +54,7 @@
   "brand_pages": 1342,
   "brands_rated": 330,
   "brands_with_loans": 6990,
-  "directory_brands": 2657,
+  "directory_brands": 2697,
   "industry_pages": 347,
   "lender_pages": 170,
   "loans_franchise": 157028,
@@ -63,6 +63,90 @@
   "unparsed_rows": 0
  },
  "directory_recent": [
+  {
+   "code": "S9099",
+   "listed_since": "2026-12-04",
+   "name": "Bagel Bazaar",
+   "slug": null
+  },
+  {
+   "code": "S9092",
+   "listed_since": "2026-12-04",
+   "name": "Daboba USA",
+   "slug": null
+  },
+  {
+   "code": "S9091",
+   "listed_since": "2026-12-04",
+   "name": "Frazier Energy, LLC (Sinclair",
+   "slug": null
+  },
+  {
+   "code": "S9088",
+   "listed_since": "2026-12-04",
+   "name": "Gateway Urgent Care",
+   "slug": null
+  },
+  {
+   "code": "S9097",
+   "listed_since": "2026-12-04",
+   "name": "Kawasaki Engines Authorized Pro Service Dealer Agreement",
+   "slug": null
+  },
+  {
+   "code": "S9100",
+   "listed_since": "2026-12-04",
+   "name": "Kendrick Oil Company (Valero) Branding and Supply Agreement",
+   "slug": null
+  },
+  {
+   "code": "S9089",
+   "listed_since": "2026-12-04",
+   "name": "Minnie Bird",
+   "slug": null
+  },
+  {
+   "code": "S9096",
+   "listed_since": "2026-12-04",
+   "name": "Molo Petroleum, LLC - Retail Dealer Motor Fuel Purchase Contract",
+   "slug": null
+  },
+  {
+   "code": "S9101",
+   "listed_since": "2026-12-04",
+   "name": "Plasko's Handcrafted Ice Cream & Coffee",
+   "slug": null
+  },
+  {
+   "code": "S9090",
+   "listed_since": "2026-12-04",
+   "name": "Salad House",
+   "slug": null
+  },
+  {
+   "code": "S9094",
+   "listed_since": "2026-12-04",
+   "name": "Strength Code",
+   "slug": null
+  },
+  {
+   "code": "S9095",
+   "listed_since": "2026-12-04",
+   "name": "The Wild Goose Exchange",
+   "slug": null
+  },
+  {
+   "code": "S9093",
+   "listed_since": "2026-12-04",
+   "name": "UG Tea (UniqueGreen Tea)",
+   "slug": null
+  },
+  {
+   "code": "S9098",
+   "listed_since": "2026-12-04",
+   "name": "XCMG North America Corporation - Dealer Agreement",
+   "slug": null
+  },
   {
    "code": "S9080",
    "listed_since": "2026-11-18",
@@ -337,90 +421,6 @@
    "code": "S9046",
    "listed_since": "2026-11-10",
    "name": "Twisted Egg Shack",
-   "slug": null
-  },
-  {
-   "code": "S9038",
-   "listed_since": "2026-10-28",
-   "name": "Almera Tech Services",
-   "slug": null
-  },
-  {
-   "code": "S9035",
-   "listed_since": "2026-10-28",
-   "name": "Coastal Swing Golf and Bar",
-   "slug": null
-  },
-  {
-   "code": "S9039",
-   "listed_since": "2026-10-28",
-   "name": "Curry Pizza House",
-   "slug": null
-  },
-  {
-   "code": "S9030",
-   "listed_since": "2026-10-28",
-   "name": "Dryvebox",
-   "slug": null
-  },
-  {
-   "code": "S9034",
-   "listed_since": "2026-10-28",
-   "name": "ELEV802 - License Agreement",
-   "slug": null
-  },
-  {
-   "code": "S9036",
-   "listed_since": "2026-10-28",
-   "name": "Jump! Gymnastics",
-   "slug": null
-  },
-  {
-   "code": "S9033",
-   "listed_since": "2026-10-28",
-   "name": "Keik Bakeshop",
-   "slug": null
-  },
-  {
-   "code": "S9032",
-   "listed_since": "2026-10-28",
-   "name": "Red Rock Distributing Company (Phillips 66) Gasoline Distribution Agreement",
-   "slug": null
-  },
-  {
-   "code": "S9037",
-   "listed_since": "2026-10-28",
-   "name": "Volta Soccer Training Center",
-   "slug": null
-  },
-  {
-   "code": "S9031",
-   "listed_since": "2026-10-28",
-   "name": "Von Hanson's Meats",
-   "slug": null
-  },
-  {
-   "code": "S9004",
-   "listed_since": "2026-10-23",
-   "name": "Burly Burger",
-   "slug": null
-  },
-  {
-   "code": "S9026",
-   "listed_since": "2026-10-23",
-   "name": "Caley Insurance",
-   "slug": null
-  },
-  {
-   "code": "S9003",
-   "listed_since": "2026-10-23",
-   "name": "Care Petroleum Inc. (Valero) Complete Contract of Sale(Branded)",
-   "slug": null
-  },
-  {
-   "code": "S8996",
-   "listed_since": "2026-10-23",
-   "name": "Dizzy Bird",
    "slug": null
   }
  ],

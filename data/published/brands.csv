@@ -210,7 +210,7 @@ Chesapeake Bagel Bakery,chesapeake-bagel-bakery,,no,43,17,0,0,,,,,insufficient,0
 Chevron (Gas Station),chevron-gas-station,,no,358,21,148,2,1.4,0.4,4.8,0.7,rated,0,,,Gasoline Stations with Convenience Stores,2026-09-30
 Chevron - Retail Supply Contract,chevron-retail-supply-contract,S2078,yes,99,0,55,0,0.0,0.0,6.5,0.0,rated,61,2859000,8.0,Gasoline Stations with Convenience Stores,2026-09-30
 Chicago Pizza With A Twist,chicago-pizza-with-a-twist,,no,17,1,9,1,,,,,insufficient,11,336000,10.25,Limited-Service Restaurants,2026-09-30
-Chicken Express,chicken-express,,no,63,1,20,0,0.0,0.0,16.1,0.0,limited,2,2602200,5.25,Limited-Service Restaurants,2026-09-30
+Chicken Express,chicken-express,S2144,yes,63,1,20,0,0.0,0.0,16.1,0.0,limited,2,2602200,5.25,Limited-Service Restaurants,2026-09-30
 Chicken Salad Chick,chicken-salad-chick,S0371,yes,64,5,27,5,18.5,8.2,36.7,10.1,limited,44,951000,8.75,Limited-Service Restaurants,2026-09-30
 Children's Lighthouse Early Learning Schools,childrens-lighthouse-early-learning-schools,S0373,yes,73,0,49,0,0.0,0.0,7.3,0.0,rated,18,5000000,6.55,Child Day Care Services,2026-09-30
 Children's Orchard,childrens-orchard,S0372,yes,46,7,2,0,,,,,insufficient,0,,,Children's and Infants' Clothing Stores,2026-09-30
@@ -247,7 +247,7 @@ Club Pilates,club-pilates,S0395,yes,256,0,202,0,0.0,0.0,1.9,0.0,rated,66,350000,
 CMIT Solutions,cmit-solutions,S0316,yes,54,3,32,1,3.1,0.6,15.7,2.7,rated,23,150000,10.25,Other Computer Related Services,2026-09-30
 Coast-To-Coast Store,coast-to-coast-store,,no,112,20,0,0,,,,,insufficient,0,,,Hardware Stores,2026-09-30
 Code Ninjas,code-ninjas,S2157,yes,132,13,109,11,10.1,5.7,17.2,7.7,rated,31,286100,9.75,Computer Training,2026-09-30
-Code Wiz,code-wiz,S4253,yes,9,1,1,0,,,,,insufficient,11,138000,10.25,Exam Preparation and Tutoring,2026-09-30
+Code Wiz,code-wiz,S4253,yes,9,1,1,0,,,,,insufficient,11,138000,10.25,All Other Miscellaneous Schools and Instruction,2026-09-30
 Cold Stone Creamery,cold-stone-creamery,S0400,yes,1094,286,136,1,0.7,0.1,4.0,0.1,rated,154,419200,9.5,Snack and Nonalcoholic Beverage Bars,2026-09-30
 College Hunks Hauling Junk & Moving,college-hunks-hauling-junk-and-moving,S0402,yes,153,18,82,14,17.1,10.5,26.6,13.9,rated,74,200000,10.0,Used Household and Office Goods Moving,2026-09-30
 College Nannies & Tutors,college-nannies-and-tutors,,no,13,1,13,1,7.7,1.4,33.3,8.1,limited,0,,,Educational Support Services,2026-09-30
@@ -265,7 +265,7 @@ Computer Renaissance,computer-renaissance,,no,99,24,0,0,,,,,insufficient,0,,,Com
 Concrete Craft,concrete-craft,,no,48,8,41,8,19.5,10.2,34.0,16.4,rated,7,150000,11.25,Poured Concrete Foundation and Structure Contractors,2026-09-30
 Conoco Service Station,conoco-service-station,,no,88,11,24,0,0.0,0.0,13.8,0.0,limited,0,,,Gasoline Stations with Convenience Stores,2026-09-30
 Conserva Irrigation,conserva-irrigation,S2464,yes,44,2,21,1,4.8,0.8,22.7,4.3,limited,25,152000,10.0,Water Supply and Irrigation Systems,2026-09-30
-Contender eSports,contender-esports,,no,8,0,1,0,,,,,insufficient,11,261400,11.25,Amusement Arcades,2026-09-30
+Contender eSports,contender-esports,,no,8,0,1,0,,,,,insufficient,11,261400,11.25,All Other Amusement and Recreation Industries,2026-09-30
 Content Recovery Specialists,content-recovery-specialists,S7393,yes,8,0,0,0,,,,,insufficient,10,120000,10.25,Remediation Services,2026-09-30
 Convenient Food Mart,convenient-food-mart,,no,32,6,1,0,,,,,insufficient,0,,,Convenience Stores,2026-09-30
 Cookie Co.,cookie-co,,no,11,2,0,0,,,,,insufficient,11,288000,9.0,Snack and Nonalcoholic Beverage Bars,2026-09-30
@@ -621,7 +621,6 @@ Just Love Coffee Cafe,just-love-coffee-cafe,S2849,yes,32,1,10,0,0.0,0.0,27.8,0.0
 K9 Resorts Luxury Pet Hotel,k9-resorts-luxury-pet-hotel,S0923,yes,34,1,13,1,7.7,1.4,33.3,2.3,limited,30,2160000,8.75,Pet Care (except Veterinary) Services,2026-09-30
 Kabloom,kabloom,,no,52,17,0,0,,,,,insufficient,0,,,Florists,2026-09-30
 Kale Me Crazy,kale-me-crazy,,no,11,1,10,1,10.0,1.8,40.4,10.5,limited,1,589000,11.25,Limited-Service Restaurants,2026-09-30
-Kampgrounds of America,kampgrounds-of-america,,no,27,0,18,0,0.0,0.0,17.6,0.0,limited,10,840000,7.5,RV (Recreational Vehicle) Parks and Campgrounds,2026-09-30
 Keke's or Keke's Breakfast Cafe,kekes-or-kekes-breakfast-cafe,S2207,yes,8,0,3,0,,,,,insufficient,10,1025000,8.18,Full-Service Restaurants,2026-09-30
 Keller Williams Market Center License Agreement,keller-williams-market-center-license-agreement,S2855,yes,16,0,14,0,0.0,0.0,21.5,0.0,limited,3,250000,11.75,Offices of Real Estate Agents and Brokers,2026-09-30
 Kentucky Fried Chicken,kentucky-fried-chicken,S0930,yes,151,17,19,0,0.0,0.0,16.8,0.0,limited,7,653000,6.5,Limited-Service Restaurants,2026-09-30
@@ -643,6 +642,7 @@ Kitchen Guard Services,kitchen-guard-services,S8071,yes,15,0,0,0,,,,,insufficien
 Kitchen Tune Up,kitchen-tune-up,S2368,yes,68,11,28,5,17.9,7.9,35.6,12.3,limited,34,150000,10.25,Residential Remodelers,2026-09-30
 Knights Inn,knights-inn,S0952,yes,155,16,72,2,2.8,0.8,9.6,0.3,rated,6,3100000,8.5,Hotels (except Casino Hotels) and Motels,2026-09-30
 KOA Kampgrounds(Kampgrounds of America),koa-kampgrounds-kampgrounds-of-america,,no,69,1,20,0,0.0,0.0,16.1,0.0,limited,0,,,RV (Recreational Vehicle) Parks and Campgrounds,2026-09-30
+KOA Kampgrounds of America,koa-kampgrounds-of-america,S2672,yes,27,0,18,0,0.0,0.0,17.6,0.0,limited,10,840000,7.5,RV (Recreational Vehicle) Parks and Campgrounds,2026-09-30
 Koala Insulation,koala-insulation,S4823,yes,88,7,34,3,8.8,3.0,23.0,5.0,rated,56,270000,9.75,Drywall and Insulation Contractors,2026-09-30
 Kona Ice,kona-ice,S0957,yes,38,0,21,0,0.0,0.0,15.5,0.0,limited,28,235000,9.25,Mobile Food Services,2026-09-30
 Krak Boba,krak-boba,,no,7,0,0,0,,,,,insufficient,11,193750,10.75,Snack and Nonalcoholic Beverage Bars,2026-09-30
@@ -656,7 +656,7 @@ Lady of America,lady-of-america,,no,41,16,0,0,,,,,insufficient,0,,,Fitness and R
 Lapels,lapels,S0985,yes,26,5,9,3,,,,,insufficient,7,258400,10.25,Drycleaning and Laundry Services (except Coin-Operated),2026-09-30
 Lapels Dry Cleaning,lapels-dry-cleaning,,no,12,3,12,3,25.0,8.9,53.2,13.8,limited,0,,,Drycleaning and Laundry Services (except Coin-Operated),2026-09-30
 Larry's Giant Subs,larrys-giant-subs,,no,41,10,2,0,,,,,insufficient,1,2300000,10.0,Limited-Service Restaurants,2026-09-30
-Lash and Company,lash-and-company,,no,14,2,3,0,,,,,insufficient,15,77500,10.0,Beauty Salons,2026-09-30
+Lash and Company,lash-and-company,S3518,yes,14,2,3,0,,,,,insufficient,15,77500,10.0,Beauty Salons,2026-09-30
 Launch Family Entertainment,launch-family-entertainment,S0988,yes,29,2,16,2,12.5,3.5,36.0,9.8,limited,18,3890000,9.5,All Other Amusement and Recreation Industries,2026-09-30
 Launch Trampoline Park,launch-trampoline-park,,no,16,2,16,2,12.5,3.5,36.0,8.4,limited,0,,,All Other Amusement and Recreation Industries,2026-09-30
 LaundroLab,laundrolab,S6145,yes,13,0,0,0,,,,,insufficient,16,1099050,9.88,Coin-Operated Laundries and Drycleaners,2026-09-30
@@ -721,7 +721,7 @@ Medi-Weightloss,medi-weightloss,S2374,yes,46,3,23,3,13.0,4.5,32.1,4.4,limited,37
 Medicap Pharmacy,medicap-pharmacy,,no,109,5,11,0,0.0,0.0,25.9,0.0,limited,1,673000,9.25,Pharmacies and Drug Stores,2026-09-30
 Meineke,meineke,S1101,yes,582,133,177,33,18.6,13.6,25.0,8.1,rated,56,463000,9.0,General Automotive Repair,2026-09-30
 Mellow Mushroom,mellow-mushroom,S1102,yes,144,19,79,11,13.9,8.0,23.2,8.0,rated,6,537500,8.25,Full-Service Restaurants,2026-09-30
-Melty Way,melty-way,S7645,yes,8,0,0,0,,,,,insufficient,10,161000,11.0,Full-Service Restaurants,2026-09-30
+Melty Way,melty-way,S7645,yes,8,0,0,0,,,,,insufficient,10,161000,11.0,Limited-Service Restaurants,2026-09-30
 Menchie's,menchies,S1103,yes,236,33,188,25,13.3,9.2,18.9,9.1,rated,42,253500,10.5,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Merle Norman Cosmetics,merle-norman-cosmetics,,no,158,31,19,2,10.5,2.9,31.4,5.2,limited,0,,,"Cosmetics, Beauty Supplies, and Perfume Stores",2026-09-30
 Merlin's Muffler,merlins-muffler,,no,65,8,0,0,,,,,insufficient,0,,,Automotive Exhaust System Repair,2026-09-30
@@ -905,7 +905,7 @@ Precision Tune Auto Care,precision-tune-auto-care,,no,140,30,14,3,21.4,7.6,47.6,
 Premier Martial Arts Studio,premier-martial-arts-studio,S3479,yes,79,7,33,5,15.2,6.7,30.9,8.8,rated,52,251500,6.5,Sports and Recreation Instruction,2026-09-30
 "Premier Petroleum, Inc - Petroleum Supply Agreement",premier-petroleum-inc-petroleum-supply-agreement,,no,22,0,16,0,0.0,0.0,19.4,0.0,limited,9,2160000,8.75,Gasoline Stations with Convenience Stores,2026-09-30
 Premier Rental-Purchase,premier-rental-purchase,,no,82,31,22,8,36.4,19.7,57.0,25.0,limited,12,425000,9.75,Consumer Electronics and Appliances Rental,2026-09-30
-Pretzel Time,pretzel-time,,no,26,4,0,0,,,,,insufficient,0,,,Retail Bakeries,2026-09-30
+Pretzel Time,pretzel-time,,no,26,4,0,0,,,,,insufficient,0,,,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Pretzelmaker,pretzelmaker,,no,30,3,7,0,,,,,insufficient,0,,,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Prime IV Hydration & Wellness,prime-iv-hydration-and-wellness,S5188,yes,56,0,0,0,,,,,insufficient,68,300000,10.05,Other Personal Care Services,2026-09-30
 PrimoHoagies,primohoagies,S1352,yes,61,6,24,3,12.5,4.3,31.0,9.4,limited,33,350000,10.5,Limited-Service Restaurants,2026-09-30
@@ -918,7 +918,7 @@ Property Management Inc.,property-management-inc,,no,114,8,39,5,12.8,5.6,26.7,7.
 Prose,prose,,no,18,0,14,0,0.0,0.0,21.5,0.0,limited,4,175000,6.0,Nail Salons,2026-09-30
 Puddle Pool Services,puddle-pool-services,S7902,yes,17,0,0,0,,,,,insufficient,20,201000,9.75,Other Services to Buildings and Dwellings,2026-09-30
 Pulp Juice and Smoothie Bar,pulp-juice-and-smoothie-bar,S2690,yes,61,0,35,0,0.0,0.0,9.9,0.0,rated,26,171950,10.25,Snack and Nonalcoholic Beverage Bars,2026-09-30
-Pump It Up,pump-it-up,,no,98,15,21,1,4.8,0.8,22.7,1.4,limited,3,281700,8.01,All Other Amusement and Recreation Industries,2026-09-30
+Pump It Up,pump-it-up,S1365,yes,98,15,21,1,4.8,0.8,22.7,1.4,limited,3,281700,8.01,All Other Amusement and Recreation Industries,2026-09-30
 Pur Life Medical,pur-life-medical,,no,10,1,0,0,,,,,insufficient,11,528700,10.75,Other Personal Care Services,2026-09-30
 Pure Barre,pure-barre,S2756,yes,172,4,121,4,3.3,1.3,8.2,4.2,rated,66,275800,9.5,Fitness and Recreational Sports Centers,2026-09-30
 Pure Green,pure-green,S6030,yes,44,0,0,0,,,,,insufficient,63,450500,9.5,Snack and Nonalcoholic Beverage Bars,2026-09-30
@@ -1094,7 +1094,7 @@ Submarina Sandwiches,submarina-sandwiches,,no,45,16,0,0,,,,,insufficient,0,,,Lim
 Suburban Studios ES,suburban-studios-es,S1638,yes,29,0,8,0,,,,,insufficient,22,3162000,8.5,Hotels (except Casino Hotels) and Motels,2026-09-30
 Subway,subway,S1639,yes,5151,329,1115,83,7.4,6.0,9.1,4.5,rated,244,240000,9.25,Limited-Service Restaurants,2026-09-30
 Success On The Spectrum,success-on-the-spectrum,S4209,yes,66,0,6,0,,,,,insufficient,81,402500,10.12,Offices of Mental Health Practitioners (except Physicians),2026-09-30
-Sugar Llamas - License Agreement,sugar-llamas-license-agreement,,no,9,0,0,0,,,,,insufficient,14,285300,9.45,Limited-Service Restaurants,2026-09-30
+Sugar Llamas - License Agreement,sugar-llamas-license-agreement,,no,9,0,0,0,,,,,insufficient,14,285300,9.45,Baked Goods Stores,2026-09-30
 Sugaring NYC,sugaring-nyc,S3665,yes,32,0,0,0,,,,,insufficient,35,224900,10.25,Other Personal Care Services,2026-09-30
 Summer Moon Coffee Shop,summer-moon-coffee-shop,S5740,yes,19,0,4,0,,,,,insufficient,15,619000,8.25,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Sun Pacific Energy Inc - Shell Branded Supply Agreement,sun-pacific-energy-inc-shell-branded-supply-agreement,,no,15,0,10,0,0.0,0.0,27.8,0.0,limited,5,2091000,6.75,Gasoline Stations with Convenience Stores,2026-09-30
@@ -1239,7 +1239,7 @@ Uncle Maddio's Pizza Joint,uncle-maddios-pizza-joint,,no,23,6,22,6,27.3,13.2,48.
 Uniglobe Travel International,uniglobe-travel-international,,no,25,8,0,0,,,,,insufficient,0,,,Travel Agencies,2026-09-30
 Union 76 Oil,union-76-oil,,no,52,3,14,0,0.0,0.0,21.5,0.0,limited,0,,,Gasoline Stations with Convenience Stores,2026-09-30
 Unishippers,unishippers,,no,32,0,6,0,,,,,insufficient,12,150000,9.75,"Process, Physical Distribution, and Logistics Consulting Services",2026-09-30
-United Check Cashing,united-check-cashing,,no,36,10,2,0,,,,,insufficient,2,175000,10.75,All Other Personal Services,2026-09-30
+United Check Cashing,united-check-cashing,,no,36,10,2,0,,,,,insufficient,2,175000,10.75,Other Activities Related to Credit Intermediation,2026-09-30
 United Defense Tactical,united-defense-tactical,S7903,yes,16,0,0,0,,,,,insufficient,25,350000,10.0,All Other Amusement and Recreation Industries,2026-09-30
 United Water Restoration Group,united-water-restoration-group,S2603,yes,31,1,9,1,,,,,insufficient,26,246850,10.5,Remediation Services,2026-09-30
 Units,units,,no,70,0,36,0,0.0,0.0,9.6,0.0,rated,34,1331900,7.9,Lessors of Miniwarehouses and Self-Storage Units,2026-09-30
