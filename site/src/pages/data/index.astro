@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE, url } from '../../lib/site';
-import { brands, manifest, asof, changes, summary } from '../../lib/data';
+import { brands, manifest, asof, changes, summary, changeEditions } from '../../lib/data';
 import { fmtInt, fmtDate } from '../../lib/format';
 const loans = manifest.sources.loans;
 const firstFy = Math.min(...loans.map((f: any) => Number((String(f.name).match(/FY(\d{4})/) || [])[1])).filter((n: number) => n > 0));
@@ -60,6 +60,7 @@ const datasetLd = {
         {changes.new_chargeoffs.length > 0 && (
           <ul>{changes.new_chargeoffs.slice(0, 25).map((c: any) => <li><a href={url(`/brands/${c.slug}/`)}>{c.name}</a>: +{c.added} (total {fmtInt(c.total)})</li>)}</ul>
         )}
+        {changeEditions.some((e: any) => e.to === changes.to) && <p><a href={url(`/changes/${changes.to}/`)}>Full change report for {fmtDate(changes.to)}</a></p>}
       </>
     )}
     <h2>Citing</h2>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { monthlyPayment, totalInterest, dscr, balanceAfter } from '../src/lib/calc';
 import { fmtInt, fmtUsd, fmtPct, fmtInterval, fmtDate, article } from '../src/lib/format';
-import { compareRates, brandSummary, brandDescription } from '../src/lib/text';
+import { compareRates, brandSummary, brandDescription, lenderShortName, lenderSearchName, lenderTitle, lenderDescription } from '../src/lib/text';
 
 describe('loan maths', () => {
   it('matches a known amortisation: $100,000 at 6% over 30 years', () => {
@@ -103,5 +103,29 @@ describe('embeddable chart', () => {
   it('is a standalone SVG document', () => {
     expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
     expect(svg).not.toMatch(/undefined|NaN/);
+  });
+});
+
+describe('lender text', () => {
+  it('drops legal-form suffixes people do not search for', () => {
+    expect(lenderShortName('PNC Bank, National Association')).toBe('PNC Bank');
+    expect(lenderShortName('Stearns Bank National Association')).toBe('Stearns Bank');
+    expect(lenderShortName('Readycap Lending, LLC')).toBe('Readycap Lending');
+    expect(lenderShortName('Live Oak Banking Company')).toBe('Live Oak Banking Company');
+  });
+  it('builds the description only from the record', () => {
+    const l = { name: 'Example Bank, National Association', all: { loans: 1057, median_loan_recent: 87150, median_rate_recent: 9.25 }, franchise: { loans: 68, brands: 35 } };
+    const d = lenderDescription(l, 'FY2017–FY2026');
+    expect(d).toContain('Example Bank made 1,057 SBA 7(a) loans in FY2017–FY2026, 68 of them to franchisees of 35 brands.');
+    expect(d).toContain('9.25%');
+    expect(lenderTitle(l)).toBe('Example Bank SBA loans: 7(a) lending record and franchise brands');
+  });
+});
+
+describe('lender name clashes', () => {
+  it('keeps the full name when two lenders share a short name', () => {
+    const a = { slug: 'a', name: 'Example Bank' }, b = { slug: 'b', name: 'Example Bank, National Association' };
+    expect(lenderSearchName(b, [a, b])).toBe('Example Bank, National Association');
+    expect(lenderSearchName(a, [a, b])).toBe('Example Bank');
   });
 });

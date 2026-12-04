@@ -19,7 +19,7 @@ const splitCmp = showSplit ? compareRates(sp.franchise.rate, sp.non_franchise.ra
 const years = i.by_year.filter((y: any) => y.disbursed > 0);
 const desc = `${fmtPct(s.rate.pct)} of ${fmtInt(s.disbursed)} SBA 7(a) loans to ${i.name} businesses approved in ${win} were charged off. Loans by year, typical loan size and rate, most active lenders and franchise brands.`;
 ---
-<Base title={`${i.name}: SBA loan charge-off rate`} description={desc} crumbs={[{ name: 'Industries', href: '/industries/' }, { name: i.name }]}>
+<Base title={`SBA loans for ${i.name}: charge-off rate and loan size`} description={desc} crumbs={[{ name: 'Industries', href: '/industries/' }, { name: i.name }]}>
   <h1>{i.name}: SBA loan charge-off rate</h1>
   <p class="lede">Of the {fmtInt(s.disbursed)} SBA 7(a) loans to {i.name} businesses that were approved in {win} and disbursed, {fmtInt(s.charged_off)} were later charged off: {fmtPct(s.rate.pct)} (95% interval {fmtInterval(s.rate)}). That is {comparePhrase(cmp)} the {fmtPct(allRate.pct)} rate for all 7(a) loans.</p>
   <div class="cards">

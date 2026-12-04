@@ -4,21 +4,27 @@ import PartnerSlot from '../../components/PartnerSlot.astro';
 import { lenders, asof, stateByCode } from '../../lib/data';
 import { url } from '../../lib/site';
 import { fmtInt, fmtUsd, fmtDate, fyRange } from '../../lib/format';
-import { STATE_NAMES } from '../../lib/text';
+import { STATE_NAMES, lenderTitle, lenderDescription } from '../../lib/text';
 export function getStaticPaths() { return lenders.map((l) => ({ params: { slug: l.slug }, props: { l } })); }
 const { l } = Astro.props;
 const f = l.franchise, a = l.all;
 const win = fyRange(l.window_from_fy, l.window_to_fy);
-const desc = `${l.name} made ${fmtInt(f.loans)} SBA 7(a) franchise loans across ${fmtInt(f.brands)} brands in ${win}. See the franchise brands, states and industries it lends to and its typical loan size.`;
+const desc = lenderDescription(l, win, lenders);
 ---
-<Base title={`${l.name}: SBA franchise lending by brand`} description={desc} crumbs={[{ name: 'Lenders', href: '/lenders/' }, { name: l.name }]}>
-  <h1>{l.name}: SBA franchise lending</h1>
+<Base title={lenderTitle(l, lenders)} bareTitle description={desc} crumbs={[{ name: 'Lenders', href: '/lenders/' }, { name: l.name }]}>
+  <h1>{l.name}: SBA 7(a) loans and franchise lending</h1>
   <p class="lede">In {win}, {l.name} made {fmtInt(f.loans)} SBA 7(a) loans coded to a franchise brand, worth {fmtUsd(f.gross)}, across {fmtInt(f.brands)} brands. That was {l.franchise_share_pct}% of its {fmtInt(a.loans)} SBA 7(a) loans in the period.</p>
   <div class="cards">
     <div class="card hero"><div class="k">Franchise loans, {win}</div><div class="v">{fmtInt(f.loans)}</div><div class="s">{fmtUsd(f.gross)} approved</div></div>
     <div class="card"><div class="k">Brands financed</div><div class="v">{fmtInt(f.brands)}</div></div>
     <div class="card"><div class="k">Median franchise loan</div><div class="v">{fmtUsd(f.median_loan)}</div></div>
     <div class="card"><div class="k">Median initial rate</div><div class="v">{a.median_rate_recent ? a.median_rate_recent.toFixed(2) + '%' : '—'}</div><div class="s">all 7(a) loans, last 5 fiscal years</div></div>
+  </div>
+  <h2>All SBA 7(a) lending by {l.name}</h2>
+  <div class="cards">
+    <div class="card"><div class="k">SBA 7(a) loans, {win}</div><div class="v">{fmtInt(a.loans)}</div><div class="s">{fmtUsd(a.gross)} approved, franchise and other</div></div>
+    <div class="card"><div class="k">Loans, last 5 fiscal years</div><div class="v">{fmtInt(a.loans_recent)}</div></div>
+    <div class="card"><div class="k">Median loan, last 5 fiscal years</div><div class="v">{fmtUsd(a.median_loan_recent)}</div><div class="s">all 7(a) loans</div></div>
   </div>
   <PartnerSlot placement="lender" />
   <h2>Franchise brands {l.name} has financed most</h2>

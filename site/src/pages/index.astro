@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import { rated, brands, industries, lenders, states, summary, asof, franchiseRate, seasonedFrom, seasonedTo, manifest } from '../lib/data';
+import { rated, brands, industries, lenders, states, summary, asof, franchiseRate, seasonedFrom, seasonedTo, manifest, changeEditions } from '../lib/data';
 import { SITE, url } from '../lib/site';
 import { fmtInt, fmtUsd, fmtRate, fmtInterval, fmtDate, fmtPct, fyRange } from '../lib/format';
 const win = fyRange(seasonedFrom, seasonedTo);
@@ -58,6 +58,7 @@ const jsonLd = [
     <div class="card"><strong><a href={url('/compare/')}>Compare brands side by side</a></strong><p class="small">Put up to four brands next to each other: charge-off rate, interval, loan size, interest rate.</p></div>
     <div class="card"><strong><a href={url('/calculator/')}>SBA loan payment calculator</a></strong><p class="small">Monthly payment, total interest and debt-service coverage, pre-filled with a brand's typical loan.</p></div>
     <div class="card"><strong><a href={url('/data/')}>Download the data</a></strong><p class="small">The full brand table as CSV, free to reuse with a link back. Updated when the SBA publishes.</p></div>
+    {changeEditions.length > 0 && <div class="card"><strong><a href={url(`/changes/${changeEditions[0].to}/`)}>What changed this quarter</a></strong><p class="small">New charge-offs, newly rated and new brands since the previous SBA release.</p></div>}
   </div>
 
   <h2>Most-financed brands right now</h2>
