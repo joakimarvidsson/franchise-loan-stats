@@ -55,6 +55,7 @@ main { padding: 1.6rem 0 3rem; }
 .card .v { font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin-top: .15rem; font-variant-numeric: tabular-nums; }
 .card .s { font-size: .82rem; color: var(--ink-2); margin-top: .15rem; }
 .card.hero { background: var(--accent-2); border-color: #bfe0dd; }
+.card.hero .k { color: var(--ink-2); }  /* --ink-3 on --accent-2 is 4.0:1, under the 4.5:1 AA minimum */
 
 .bars { margin: 1rem 0 1.4rem; max-width: 46rem; }
 .bar-row { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr 4.2rem; gap: .6rem; align-items: center; margin: .45rem 0; font-size: .92rem; }
