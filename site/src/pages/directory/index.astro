@@ -1,18 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TableTools from '../../components/TableTools.astro';
-import { directory, summary, asof } from '../../lib/data';
+import { directory, summary, asof, manifest } from '../../lib/data';
 import { url } from '../../lib/site';
 import { fmtInt, fmtDate } from '../../lib/format';
 const list = [...directory].sort((a, b) => (b.listed_since ?? '').localeCompare(a.listed_since ?? '') || a.name.localeCompare(b.name));
 const withRecord = directory.filter((d) => d.slug).length;
 const latest = directory.reduce((m, d) => (d.listed_since && d.listed_since > m ? d.listed_since : m), '');
 const recentCut = new Date(new Date(latest + 'T00:00:00Z').getTime() - 90 * 86400000).toISOString().slice(0, 10);
+const dirModified = manifest?.sources?.directory?.last_modified;
+const dirDate = dirModified ? new Date(dirModified).toISOString().slice(0, 10) : null;
+const [dirYear, dirMonthIdx] = dirDate ? dirDate.split('-').map(Number) : [0, 0];
+const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const edition = dirDate ? ` (${monthsShort[dirMonthIdx - 1]} ${dirYear})` : '';
 const recentCount = directory.filter((d) => d.listed_since && d.listed_since >= recentCut).length;
 ---
-<Base title="SBA Franchise Directory: every listed brand and its loan record" description={`All ${fmtInt(directory.length)} brands on the SBA Franchise Directory, with the date each was listed and a link to its SBA 7(a) loan record where one exists. Data as of ${fmtDate(asof)}.`} crumbs={[{ name: 'Directory' }]}>
+<Base title={`SBA Franchise Directory list${edition}: every brand, searchable`} bareTitle description={`All ${fmtInt(directory.length)} brands on the SBA Franchise Directory${dirDate ? ` file of ${fmtDate(dirDate)}` : ''}, searchable, with the date each was listed and its SBA 7(a) loan record where one exists. Loans as of ${fmtDate(asof)}.`} crumbs={[{ name: 'Directory' }]}>
   <h1>SBA Franchise Directory: every listed brand</h1>
-  <p class="lede">The SBA keeps a directory of franchise brands whose agreements it has reviewed for 7(a) eligibility. This page lists all {fmtInt(directory.length)} entries, newest first. {fmtInt(withRecord)} of them have SBA 7(a) loans on file that we report on; for the rest there is no loan record to show yet, and we do not publish a page for them.</p>
+  <p class="lede">The SBA keeps a directory of franchise brands whose agreements it has reviewed for 7(a) eligibility. This page lists all {fmtInt(directory.length)} entries{dirDate ? <> in the SBA's file of {fmtDate(dirDate)}</> : ''}, newest first. This site is independent and not affiliated with the SBA; the official file is on <a href={manifest.sources.directory_landing} rel="nofollow">sba.gov</a>. {fmtInt(withRecord)} of them have SBA 7(a) loans on file that we report on; for the rest there is no loan record to show yet, and we do not publish a page for them.</p>
   <p class="small">Being listed is an eligibility step. It is not a rating of the brand, and it says nothing about how loans to that brand turned out. {fmtInt(recentCount)} entries were listed in the 90 days up to the latest listing ({fmtDate(latest)}).</p>
   <div class="controls" data-controls-for="directory-table">
     <label>Brand name<input type="search" data-q data-param="q" placeholder="Type to filter" /></label>
