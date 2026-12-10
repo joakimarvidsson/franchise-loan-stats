@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
-      published: ${{ steps.run.outputs.published }}
+      published: ${{ steps.run.outputs.published == 'true' || steps.p504.outputs.published504 == 'true' }}
       asof_changed: ${{ steps.commit.outputs.asof_changed }}
       sha: ${{ steps.commit.outputs.sha }}
     steps:
@@ -38,8 +38,14 @@ jobs:
         env:
           FLS_CACHE: ${{ runner.temp }}/fls-cache
         run: python -m pipelines.run ${{ inputs.force && '--force' || '' }}
+      - name: SBA 504 per-brand file (separate and non-fatal)
+        id: p504
+        continue-on-error: true
+        env:
+          FLS_CACHE: ${{ runner.temp }}/fls-cache
+        run: python -m pipelines.programme504 ${{ inputs.force && '--force' || '' }}
       - name: Tests against the new snapshot
-        if: steps.run.outputs.published == 'true'
+        if: steps.run.outputs.published == 'true' || steps.p504.outputs.published504 == 'true'
         run: python -m pytest tests -q
       - name: Commit the new snapshot and the run log
         id: commit

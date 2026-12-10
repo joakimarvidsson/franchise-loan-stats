@@ -14,8 +14,12 @@ Only aggregates are written. Borrower names, addresses and CDC or lender names n
 """
 from __future__ import annotations
 
+import argparse
+import os
 import re
 import sys
+import time
+import traceback
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -181,11 +185,12 @@ def validate(out: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------
-# Command line: python -m pipelines.programme504 [--cache DIR]
-# Reads the published 7(a) brands (so run it after the main pipeline), fetches the two 504 FOIA
-# files, builds, validates and writes data/published/programme-504.json. Not yet part of the
-# daily refresh workflow (B-005 slice 2).
+# Command line: python -m pipelines.programme504 [--check] [--force]
+# Runs after the main pipeline in the Refresh workflow, as its own non-fatal step: a 504 problem never
+# blocks the 7(a) refresh, and the previous programme-504.json stays live if this step fails.
+# It rebuilds when the 504 source files change or when the 7(a) brands it maps onto have changed.
 FILE_RE = re.compile(r"https?://[^\"'\s<>]+/FOIA_504_[A-Za-z0-9_]+_asof_(\d{6})\.csv")
+RUN_LOG = c.STATE / "pipeline_runs.jsonl"
 
 
 def discover_files() -> list[dict]:
@@ -202,20 +207,64 @@ def discover_files() -> list[dict]:
     return files
 
 
-def main() -> int:
+def fingerprint(files: list[dict], brands_manifest: dict | None) -> dict:
+    """What the 504 file was built from: the two 504 source files and the 7(a) build it maps onto."""
+    return {
+        "files": sorted([f["name"], f["bytes"], f["etag"]] for f in files),
+        "brands_built_at": (brands_manifest or {}).get("built_at"),
+    }
+
+
+def needs_build(prev: dict | None, fp: dict, force: bool = False) -> bool:
+    return force or not prev or prev.get("fingerprint") != fp
+
+
+def _gh_output(**kv) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            for k, v in kv.items():
+                fh.write(f"{k}={v}\n")
+
+
+def main(argv: list[str] | None = None) -> int:
     from . import sources
 
-    files = discover_files()
-    paths = [sources.download(f, c.CACHE, min_bytes=10_000_000) for f in files]
-    brands = c.read_json(c.PUBLISHED / "brands.json")
-    asof = date.fromisoformat(files[0]["asof"])
-    out = build(paths, brands, asof)
-    for line in validate(out):
-        print("ok:", line)
-    out["sources"] = [{k: f[k] for k in ("name", "url", "asof", "bytes")} for f in files]
-    out["licence"] = {"name": "U.S. Government Works (public domain)", "url": c.LICENCE_URL}
-    c.write_json(c.PUBLISHED / "programme-504.json", out, compact=True)
-    return 0
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="report whether a rebuild is needed; change nothing")
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args(argv)
+    started = time.time()
+    rec: dict = {"at": c.utcnow(), "mode": "check" if args.check else "refresh", "programme": "504"}
+    try:
+        files = discover_files()
+        prev = c.read_json(c.PUBLISHED / "programme-504.json")
+        fp = fingerprint(files, c.read_json(c.PUBLISHED / "manifest.json"))
+        changed = needs_build(prev, fp, args.force)
+        print(f"504 data as of {files[0]['asof']}; {'rebuild needed' if changed else 'unchanged'}")
+        if args.check or not changed:
+            return 0
+        paths = [sources.download(f, c.CACHE, min_bytes=10_000_000) for f in files]
+        brands = c.read_json(c.PUBLISHED / "brands.json")
+        out = build(paths, brands, date.fromisoformat(files[0]["asof"]))
+        for line in validate(out):
+            print("ok:", line)
+        out["fingerprint"] = fp
+        out["sources"] = [{k: f[k] for k in ("name", "url", "asof", "bytes")} for f in files]
+        out["licence"] = {"name": "U.S. Government Works (public domain)", "url": c.LICENCE_URL}
+        c.write_json(c.PUBLISHED / "programme-504.json", out, compact=True)
+        rec.update({"result": "published", "coverage": out["coverage"]})
+        _gh_output(published504="true")
+        return 0
+    except Exception as exc:  # noqa: BLE001
+        rec.update({"result": "failed", "error": f"{type(exc).__name__}: {exc}"[:800]})
+        traceback.print_exc()
+        print("504 step FAILED - previously published programme-504.json left untouched", file=sys.stderr)
+        return 1
+    finally:
+        rec["seconds"] = round(time.time() - started, 1)
+        if rec.get("result") in ("published", "failed"):
+            c.append_jsonl(RUN_LOG, rec)
 
 
 if __name__ == "__main__":
