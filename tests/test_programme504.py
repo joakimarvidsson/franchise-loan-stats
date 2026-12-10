@@ -93,3 +93,17 @@ def test_published_504_file_passes_its_gates_and_holds_no_borrower_fields():
     for b in out["brands"]:
         keys |= set(b) | set(b["all"]) | set(b["seasoned"])
     assert not keys & {"borrower", "name", "address", "lender", "cdc"}
+
+
+def test_fingerprint_and_rebuild_rule():
+    files = [{"name": "b.csv", "bytes": 2, "etag": "y"}, {"name": "a.csv", "bytes": 1, "etag": "x"}]
+    fp = p.fingerprint(files, {"built_at": "2026-12-01T00:00:00Z"})
+    assert fp["files"] == [["a.csv", 1, "x"], ["b.csv", 2, "y"]]  # order-independent
+    assert not p.needs_build({"fingerprint": fp}, fp)
+    assert p.needs_build(None, fp)                      # nothing published yet
+    assert p.needs_build({"fingerprint": fp}, fp, force=True)
+    assert p.needs_build({}, fp)                        # file written before fingerprints existed
+    newer_brands = p.fingerprint(files, {"built_at": "2026-12-09T00:00:00Z"})
+    assert p.needs_build({"fingerprint": fp}, newer_brands)  # 7(a) rebuilt, so remap
+    changed_file = p.fingerprint([{**files[0], "etag": "z"}, files[1]], {"built_at": "2026-12-01T00:00:00Z"})
+    assert p.needs_build({"fingerprint": fp}, changed_file)
