@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { summary, manifest, asof, seasonedFrom, seasonedTo, recentFrom, recentTo, activityFrom } from '../lib/data';
+import { summary, manifest, programme504, asof, seasonedFrom, seasonedTo, recentFrom, recentTo, activityFrom } from '../lib/data';
 import { SITE, url } from '../lib/site';
 import { fmtInt, fmtDate, fmtPct, fyRange } from '../lib/format';
 const c = summary.counts, t = summary.thresholds;
@@ -14,7 +14,8 @@ const c = summary.counts, t = summary.thresholds;
 
     <h2>Sources</h2>
     <ul>
-      <li><strong><a href={manifest.sources.loans_landing}>SBA 7(a) &amp; 504 FOIA loan data</a></strong>, the 7(a) files. One row per loan approved since fiscal year 1991, with the lender, amount, approval date, industry, franchise code and name, and current status. The SBA updates it quarterly. This build uses the files dated {fmtDate(asof)}: {fmtInt(c.loans_total)} loans, of which {fmtInt(c.loans_franchise)} carry a franchise name.</li>
+      <li><strong><a href={manifest.sources.loans_landing}>SBA 7(a) FOIA loan data</a></strong>, the 7(a) files. One row per loan approved since fiscal year 1991, with the lender, amount, approval date, industry, franchise code and name, and current status. The SBA updates it quarterly. This build uses the files dated {fmtDate(asof)}: {fmtInt(c.loans_total)} loans, of which {fmtInt(c.loans_franchise)} carry a franchise name.</li>
+      {programme504 && <li><strong>SBA 504 FOIA loan data</strong> (files dated {fmtDate(programme504.asof)}, same SBA open-data page): used only for the separate 504 section on brand pages. 504 loans finance property and equipment through certified development companies. A franchise-coded 504 loan is attached to a brand only on an exact franchise code or unique normalised name match; {fmtInt(programme504.coverage.unmapped_loans)} franchise-coded 504 loans match no brand here and are not shown. 504 outcomes are never mixed into the 7(a) charge-off rates, intervals or ranks.</li>}
       <li><strong><a href={manifest.sources.directory_landing}>SBA Franchise Directory</a></strong> ({manifest.sources.directory.name.replace(/\.xlsx$/i, '')}): {fmtInt(c.directory_brands)} brands with an SBA franchise identifier code.</li>
     </ul>
     <p>Both are works of the U.S. Government and in the <a href={manifest.licence.url}>public domain</a>. This site is independent and is not affiliated with or endorsed by the SBA.</p>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import RateBars from '../../components/RateBars.astro';
 import CohortChart from '../../components/CohortChart.astro';
 import PartnerSlot from '../../components/PartnerSlot.astro';
-import { brands, brandBySlug, franchiseRate, summary, asof, stateByCode, activityFrom, manifest } from '../../lib/data';
+import { brands, brandBySlug, franchiseRate, summary, asof, stateByCode, activityFrom, manifest, brand504BySlug, programme504 } from '../../lib/data';
 import { url } from '../../lib/site';
 import { fmtInt, fmtUsd, fmtUsdFull, fmtPct, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
 import { brandChart } from '../../lib/brandChart';
@@ -29,6 +29,9 @@ const bars = [
 ];
 const coYears = b.chargeoffs_by_year.filter((c: any) => c.year >= summary.asof_fy - 10);
 const dir = b.directory;
+const p504 = brand504BySlug.get(b.slug);
+const show504 = !!p504 && p504.all.disbursed >= 10;
+const s504 = p504?.seasoned;
 const faq = [
   s.rate && {
     q: `What is the SBA loan charge-off rate for ${b.name} franchises?`,
@@ -162,6 +165,29 @@ const jsonLd = [
           <tbody>{coYears.map((c: any) => <tr><td>{c.year}</td><td>{fmtInt(c.loans)}</td><td>{fmtUsdFull(c.amount)}</td></tr>)}</tbody>
         </table>
       </div>
+    </>
+  )}
+
+  {show504 && (
+    <>
+      <h2>SBA 504 loans (real estate and equipment), FY{p504.all.first_fy}–FY{p504.all.last_fy}</h2>
+      <p>SBA 504 loans finance property and long-lived equipment through a certified development company, a different programme from the 7(a) loans above. This is a separate record and is not part of the 7(a) charge-off rate or rank.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Outcome</th><th>Loans</th><th>Share of disbursed</th></tr></thead>
+          <tbody>
+            <tr><td>Disbursed</td><td>{fmtInt(p504.all.disbursed)}</td><td></td></tr>
+            <tr><td>Paid in full</td><td>{fmtInt(p504.all.paid_in_full)}</td><td>{fmtPct((100 * p504.all.paid_in_full) / p504.all.disbursed)}</td></tr>
+            <tr><td>Charged off</td><td>{fmtInt(p504.all.charged_off)}</td><td>{fmtPct((100 * p504.all.charged_off) / p504.all.disbursed)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {s504.rate ? (
+        <p class="small">Charge-off rate of 504 loans approved {fyRange(s504.from_fy, s504.to_fy)}: {fmtRate(s504.rate)} ({fmtInt(s504.charged_off)} of {fmtInt(s504.disbursed)} loans, 95% interval {fmtInterval(s504.rate)}).{s504.tier === 'limited' ? ' Between 10 and 29 seasoned loans, so the interval is wide.' : ''}</p>
+      ) : (
+        <p class="small muted">Fewer than 10 seasoned 504 loans ({fyRange(s504.from_fy, s504.to_fy)}), so no rate is shown.</p>
+      )}
+      <p class="small muted">SBA 504 FOIA data as of {fmtDate(programme504.asof)}. Loans are attached to this brand only on an exact franchise code or unique name match.</p>
     </>
   )}
 

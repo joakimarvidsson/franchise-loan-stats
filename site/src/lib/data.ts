@@ -41,6 +41,9 @@ export const rated: Brand[] = brands
   .filter((b) => b.rank)
   .sort((a, b) => a.rank.position - b.rank.position);
 
+export const programme504: any = fs.existsSync(path.join(DIR, 'programme-504.json')) ? load('programme-504.json') : null;
+export const brand504BySlug = new Map<string, any>((programme504?.brands ?? []).map((x: any) => [x.slug, x]));
+
 export const franchiseRate = summary.franchise.seasoned.rate;
 export const seasonedFrom: number = summary.windows.seasoned[0];
 export const seasonedTo: number = summary.windows.seasoned[1];
