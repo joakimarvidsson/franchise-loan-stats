@@ -1,10 +1,12 @@
-# Franchise Loan Stats
+# [Franchise Loan Stats](https://franchiseloanstats.com/)
 
-**https://franchiseloanstats.com/**
+Before buying a franchise, how can you check what happened to other borrowers who financed the same brand? Search a brand to compare historical SBA 7(a) charge-offs, cohort sizes and lenders, or [inspect the methodology](https://franchiseloanstats.com/methodology/).
 
-How SBA 7(a) loans to each franchise brand have actually performed: loans made, share charged off with
-95% confidence intervals, outcomes by approval year, the lenders that finance each brand, and typical loan
-size. Also by industry, lender and state. Free to use; the brand table is free to download.
+[![Tests](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/ci.yml) [![Deploy](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/deploy.yml/badge.svg)](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/deploy.yml) [![Production health](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/health.yml/badge.svg)](https://github.com/joakimarvidsson/franchise-loan-stats/actions/workflows/health.yml)
+
+[![Search and compare franchise outcomes](docs/home.png)](https://franchiseloanstats.com/)
+
+[Engineering case study](docs/engineering.md) · [Example brand](https://franchiseloanstats.com/brands/subway/) · [Download the table](data/published/brands.csv)
 
 Everything is computed by the code in this repository from two public-domain sources:
 
@@ -15,12 +17,19 @@ This project is independent and is not affiliated with or endorsed by the U.S. S
 
 ## How it works
 
-1. `pipelines/` checks the SBA sources daily, and when one changes downloads the files, matches loans to
-   brands, aggregates with DuckDB, validates, and writes `data/published/`.
-2. `site/` (Astro) renders about 1,900 static pages from that output.
-3. GitHub Actions tests, builds, deploys to GitHub Pages, smoke-tests production and notifies search engines.
+```mermaid
+flowchart LR
+    A[SBA loan files and directory] --> B[Daily change detection]
+    B --> C[Download and normalize]
+    C --> D[Resolve brand identities]
+    D --> E[DuckDB aggregation]
+    E --> F[Validation gates]
+    F --> G[Published JSON and CSV]
+    G --> H[Astro and GitHub Pages]
+    H --> I[Production checks]
+```
 
-Method, definitions and limits: https://franchiseloanstats.com/methodology/
+The [December 4 snapshot](data/published/manifest.json) covers 1,976,761 approvals through September 2026. The site builds from checked-in aggregates. To preview it without downloading raw files, run the final command below with Node 22. For a full refresh use a fresh Python 3.12 environment.
 
 ## Run it yourself
 
@@ -28,7 +37,7 @@ Method, definitions and limits: https://franchiseloanstats.com/methodology/
 pip install -r pipelines/requirements.txt pytest
 python -m pipelines.run            # downloads ~900 MB into .cache/ and rebuilds data/published/
 python -m pytest tests -q
-cd site && npm ci && npm run build && npm run check:dist
+cd site && npm ci && npm test && npm run build && npm run check:dist
 ```
 
 ## Corrections
