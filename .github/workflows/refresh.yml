@@ -26,8 +26,8 @@ jobs:
       asof_changed: ${{ steps.commit.outputs.asof_changed }}
       sha: ${{ steps.commit.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with: { python-version: '3.12' }
       - run: pip install -r pipelines/requirements.txt pytest
       - name: Remember the current data date

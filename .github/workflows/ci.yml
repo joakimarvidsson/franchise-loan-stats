@@ -9,13 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with: { python-version: '3.12' }
       - run: pip install -r pipelines/requirements.txt pytest
       - name: Pipeline tests
         run: python -m pytest tests -q
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with: { node-version: 22, check-latest: true, cache: npm, cache-dependency-path: site/package-lock.json }
       - name: Site tests, build and structural checks
         working-directory: site
