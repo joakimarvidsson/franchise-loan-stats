@@ -1,6 +1,6 @@
 brand,slug,sba_directory_code,on_sba_directory,all_time_disbursed_loans,all_time_charged_off_loans,seasoned_fy2012_2021_disbursed_loans,seasoned_fy2012_2021_charged_off_loans,seasoned_charge_off_rate_pct,rate_ci95_low_pct,rate_ci95_high_pct,seasoned_charge_off_rate_by_dollars_pct,sample_tier,recent_5fy_approved_loans,recent_median_loan_usd,recent_median_initial_rate_pct,primary_industry,data_as_of
 1-800-GOT-JUNK?,1-800-got-junk,S0005,yes,35,4,17,0,0.0,0.0,18.4,0.0,limited,2,460000,10.5,All Other Miscellaneous Waste Management Services,2026-09-30
-1-800 Packouts,1-800-packouts,S2022,yes,21,1,4,1,,,,,insufficient,23,287750,10.5,Remediation Services,2026-09-30
+1-800 Packouts,1-800-packouts,S2022,yes,21,1,4,1,,,,,insufficient,23,287750,10.5,Residential Remodelers,2026-09-30
 1-800-PLUMBER + AIR,1-800-plumber-air,S3651,yes,28,2,3,1,,,,,insufficient,26,150000,10.12,"Plumbing, Heating, and Air-Conditioning Contractors",2026-09-30
 1-800-Radiator,1-800-radiator,,no,65,15,18,2,11.1,3.1,32.8,0.5,limited,0,,,Motor Vehicle Supplies and New Parts Merchant Wholesalers,2026-09-30
 1-800-STRIPER,1-800-striper,S5236,yes,35,0,0,0,,,,,insufficient,40,239000,10.75,"Highway, Street, and Bridge Construction",2026-09-30
@@ -24,7 +24,7 @@ AAMCO,aamco,S0032,yes,465,119,101,16,15.8,10.0,24.2,9.1,rated,74,434000,9.25,Gen
 abc Seamless,abc-seamless,,no,25,4,9,0,,,,,insufficient,0,,,"Roofing, Siding, and Sheet Metal Contractors",2026-09-30
 Ace Handyman Services,ace-handyman-services,S5226,yes,94,4,38,3,7.9,2.7,20.8,6.0,rated,64,150000,10.12,Residential Remodelers,2026-09-30
 Ace Hardware,ace-hardware,S0067,yes,882,81,381,16,4.2,2.6,6.7,1.4,rated,182,733000,7.9,Hardware Stores,2026-09-30
-Ace Pickleball Club,ace-pickleball-club,S7951,yes,12,0,0,0,,,,,insufficient,16,1312100,9.5,Fitness and Recreational Sports Centers,2026-09-30
+Ace Pickleball Club,ace-pickleball-club,S7951,yes,12,0,0,0,,,,,insufficient,16,1312100,9.5,All Other Amusement and Recreation Industries,2026-09-30
 ActionCOACH,actioncoach,,no,16,3,10,3,30.0,10.8,60.3,30.2,limited,6,241200,10.0,Administrative Management and General Management Consulting Services,2026-09-30
 Advanced Maintenance On-Site Vehicle Services,advanced-maintenance-on-site-vehicle-services,,no,13,0,10,0,0.0,0.0,27.8,0.0,limited,3,835000,10.0,General Automotive Repair,2026-09-30
 AdvantaClean,advantaclean,S0073,yes,55,4,50,4,8.0,3.2,18.8,4.1,rated,4,140000,10.5,Remediation Services,2026-09-30
@@ -47,7 +47,7 @@ Altitude Trampoline Park,altitude-trampoline-park,S0096,yes,52,3,34,3,8.8,3.0,23
 Always Best Care Senior Services,always-best-care-senior-services,,no,11,1,11,1,9.1,1.6,37.7,6.9,limited,0,,,Home Health Care Services,2026-09-30
 Always Best Care Services,always-best-care-services,S0097,yes,34,0,13,0,0.0,0.0,22.8,0.0,limited,28,156000,9.5,Home Health Care Services,2026-09-30
 AM/PM Mini-Mart Agreement - ARCO Fuel - Contract Dealer Gasoline Agreement (Tesoro),am-pm-mini-mart-agreement-arco-fuel-contract-dealer-gasoline-agreement-tesoro,,no,34,0,17,0,0.0,0.0,18.4,0.0,limited,19,2411250,8.75,Gasoline Stations with Convenience Stores,2026-09-30
-Amada Home Care,amada-home-care,,no,12,1,12,1,8.3,1.5,35.4,5.4,limited,0,,,Home Health Care Services,2026-09-30
+Amada Home Care,amada-home-care,,no,12,1,12,1,8.3,1.5,35.4,5.4,limited,0,,,Services for the Elderly and Persons with Disabilities,2026-09-30
 Amada Senior Care,amada-senior-care,,no,36,0,16,0,0.0,0.0,19.4,0.0,limited,22,150000,10.38,Home Health Care Services,2026-09-30
 Amazing Lash Studio,amazing-lash-studio,S0101,yes,181,16,163,16,9.8,6.1,15.3,4.9,rated,22,350000,9.5,Beauty Salons,2026-09-30
 American Deli,american-deli,S0106,yes,54,0,32,0,0.0,0.0,10.7,0.0,rated,28,532000,8.75,Limited-Service Restaurants,2026-09-30
@@ -113,14 +113,14 @@ Benjamin Franklin Plumbing,benjamin-franklin-plumbing,S0207,yes,54,0,14,0,0.0,0.
 Benjamin Moore - New Entrepreneur Program Business Agreement,benjamin-moore-new-entrepreneur-program-business-agreement,,no,12,1,10,0,0.0,0.0,27.8,0.0,limited,3,268000,8.37,Paint and Wallpaper Stores,2026-09-30
 Best Choice Roofing,best-choice-roofing,,no,11,1,0,0,,,,,insufficient,15,190000,11.0,Roofing Contractors,2026-09-30
 Best Western,best-western,S2125,yes,702,36,328,5,1.5,0.7,3.5,0.8,rated,145,3370000,8.0,Hotels (except Casino Hotels) and Motels,2026-09-30
-Bevintel (F/K/A Bevinco),bevintel-f-k-a-bevinco,,no,28,2,10,1,10.0,1.8,40.4,5.8,limited,0,,,"All Other Professional, Scientific, and Technical Services",2026-09-30
+Bevintel (F/K/A Bevinco),bevintel-f-k-a-bevinco,,no,28,2,10,1,10.0,1.8,40.4,5.8,limited,0,,,"Process, Physical Distribution, and Logistics Consulting Services",2026-09-30
 "BFT, Body Fit Training",bft-body-fit-training,S6886,yes,26,0,0,0,,,,,insufficient,32,625200,10.75,Fitness and Recreational Sports Centers,2026-09-30
 Big Air,big-air,S2503,yes,22,0,8,0,,,,,insufficient,19,2683650,9.5,All Other Amusement and Recreation Industries,2026-09-30
 Big Apple Bagels,big-apple-bagels,,no,83,27,6,1,,,,,insufficient,3,120000,6.75,Limited-Service Restaurants,2026-09-30
 Big Blue Swim School,big-blue-swim-school,S3561,yes,23,0,7,0,,,,,insufficient,22,2528000,8.03,Sports and Recreation Instruction,2026-09-30
 Big Boy,big-boy,,no,45,6,9,0,,,,,insufficient,3,735200,8.5,Full-Service Restaurants,2026-09-30
 Big Chicken,big-chicken,,no,9,0,0,0,,,,,insufficient,11,733000,9.0,Limited-Service Restaurants,2026-09-30
-Big Frog Custom T-Shirts,big-frog-custom-t-shirts,,no,16,2,16,2,12.5,3.5,36.0,7.8,limited,0,,,Other Clothing Stores,2026-09-30
+Big Frog Custom T-Shirts,big-frog-custom-t-shirts,,no,16,2,16,2,12.5,3.5,36.0,7.8,limited,0,,,Commercial Screen Printing,2026-09-30
 Big Frog Custom T-Shirts & More,big-frog-custom-t-shirts-and-more,S0215,yes,23,1,13,1,7.7,1.4,33.3,2.3,limited,12,202500,9.5,Commercial Screen Printing,2026-09-30
 Big O Tires,big-o-tires,S0216,yes,363,45,96,3,3.1,1.1,8.8,0.9,rated,35,694000,7.38,Tire Dealers,2026-09-30
 Biggby Coffee,biggby-coffee,S0218,yes,239,3,115,0,0.0,0.0,3.2,0.0,rated,155,345750,9.0,Snack and Nonalcoholic Beverage Bars,2026-09-30
@@ -196,7 +196,7 @@ Cary Oil Company Inc - Complete Contract of Sale (Branded),cary-oil-company-inc-
 Casa De Corazón,casa-de-corazon,S2492,yes,12,0,2,0,,,,,insufficient,13,741200,9.5,Child Day Care Services,2026-09-30
 CD One Price Cleaners,cd-one-price-cleaners,S0296,yes,22,0,17,0,0.0,0.0,18.4,0.0,limited,4,690000,9.5,Drycleaning and Laundry Services (except Coin-Operated),2026-09-30
 Celebree School,celebree-school,S3936,yes,41,0,5,0,,,,,insufficient,44,2086500,8.75,Child Day Care Services,2026-09-30
-Cellairis,cellairis,,no,11,2,11,2,18.2,5.1,47.7,3.6,limited,0,,,Electronics Stores,2026-09-30
+Cellairis,cellairis,,no,11,2,11,2,18.2,5.1,47.7,3.6,limited,0,,,Other Direct Selling Establishments,2026-09-30
 Central Bark Doggy Day Care,central-bark-doggy-day-care,S0355,yes,53,3,29,2,6.9,1.9,22.0,3.0,limited,26,689100,8.7,Pet Care (except Veterinary) Services,2026-09-30
 Century 21,century-21,S2140,yes,118,11,20,0,0.0,0.0,16.1,0.0,limited,1,491500,9.25,Offices of Real Estate Agents and Brokers,2026-09-30
 CertaPro Painters,certapro-painters,S0356,yes,241,30,83,7,8.4,4.1,16.4,2.0,rated,64,337500,9.5,Painting and Wall Covering Contractors,2026-09-30
@@ -273,7 +273,7 @@ Cookie Cutters,cookie-cutters,,no,24,3,23,3,13.0,4.5,32.1,11.3,limited,0,,,Beaut
 Cookie Cutters Haircuts for Kids,cookie-cutters-haircuts-for-kids,,no,28,1,23,1,4.3,0.8,21.0,0.0,limited,6,156500,9.5,Beauty Salons,2026-09-30
 Cookies by Design,cookies-by-design,,no,72,10,2,0,,,,,insufficient,2,188500,11.38,Baked Goods Stores,2026-09-30
 CoolVu,coolvu,,no,16,0,0,0,,,,,insufficient,16,150000,11.0,Window Treatment Retailers,2026-09-30
-CoreLife Eatery,corelife-eatery,,no,15,0,13,0,0.0,0.0,22.8,0.0,limited,2,867900,8.53,Limited-Service Restaurants,2026-09-30
+CoreLife Eatery,corelife-eatery,,no,15,0,13,0,0.0,0.0,22.8,0.0,limited,2,867900,8.53,Full-Service Restaurants,2026-09-30
 "Cornwell Quality Tool Company,Inc",cornwell-quality-tool-company-inc,,no,82,29,1,0,,,,,insufficient,0,,,Other Direct Selling Establishments,2026-09-30
 Corporate Cleaning Group,corporate-cleaning-group,S2628,yes,14,2,5,0,,,,,insufficient,10,150000,9.38,Janitorial Services,2026-09-30
 Costa Oil,costa-oil,,no,12,0,0,0,,,,,insufficient,15,250350,10.38,Automotive Oil Change and Lubrication Shops,2026-09-30
@@ -296,7 +296,7 @@ Crumbl,crumbl,S4360,yes,274,0,80,0,0.0,0.0,4.6,0.0,rated,222,520000,8.75,Snack a
 Crunch,crunch,S0446,yes,12,0,11,0,0.0,0.0,25.9,0.0,limited,2,4924600,8.25,Fitness and Recreational Sports Centers,2026-09-30
 Crushr,crushr,,no,29,0,2,0,,,,,insufficient,30,295000,10.5,Other Waste Collection,2026-09-30
 Crust Pizza Co,crust-pizza-co,S3533,yes,20,0,2,0,,,,,insufficient,19,932000,9.0,Full-Service Restaurants,2026-09-30
-Culligan,culligan,S0448,yes,105,0,16,0,0.0,0.0,19.4,0.0,limited,7,395000,10.0,Other Direct Selling Establishments,2026-09-30
+Culligan,culligan,S0448,yes,105,0,16,0,0.0,0.0,19.4,0.0,limited,7,395000,10.0,Water Supply and Irrigation Systems,2026-09-30
 Culver's,culvers,S0449,yes,426,7,232,0,0.0,0.0,1.6,0.0,rated,71,405000,7.75,Limited-Service Restaurants,2026-09-30
 Curves for Women,curves-for-women,,no,425,80,10,1,10.0,1.8,40.4,14.7,limited,0,,,Fitness and Recreational Sports Centers,2026-09-30
 Cyber Exchange,cyber-exchange,,no,26,6,0,0,,,,,insufficient,0,,,Computer and Software Stores,2026-09-30
@@ -332,7 +332,7 @@ Dollar Discount Stores,dollar-discount-stores,,no,50,19,0,0,,,,,insufficient,0,,
 Domino's Pizza,dominos-pizza,S0513,yes,1028,82,279,5,1.8,0.8,4.1,1.2,rated,176,596500,9.25,Limited-Service Restaurants,2026-09-30
 Donatos Pizza,donatos-pizza,S0514,yes,35,3,16,0,0.0,0.0,19.4,0.0,limited,5,639700,5.99,Limited-Service Restaurants,2026-09-30
 DonutNV,donutnv,S7546,yes,30,2,0,0,,,,,insufficient,40,190500,10.75,Mobile Food Services,2026-09-30
-DoodyCalls,doodycalls,S2745,yes,20,1,4,0,,,,,insufficient,18,150000,10.25,Pet Care (except Veterinary) Services,2026-09-30
+DoodyCalls,doodycalls,S2745,yes,20,1,4,0,,,,,insufficient,18,150000,10.25,Other Nonhazardous Waste Treatment and Disposal,2026-09-30
 DoubleDave's Pizzaworks,doubledaves-pizzaworks,S0516,yes,43,16,5,0,,,,,insufficient,1,411000,8.25,Full-Service Restaurants,2026-09-30
 Dream Dinners,dream-dinners,,no,71,35,4,1,,,,,insufficient,0,,,Limited-Service Restaurants,2026-09-30
 DreamMaker Bath & Kitchen Worldwide,dreammaker-bath-and-kitchen-worldwide,S0522,yes,15,1,7,1,,,,,insufficient,10,366500,9.5,Residential Remodelers,2026-09-30
@@ -480,7 +480,7 @@ Gotcha Covered,gotcha-covered,S0735,yes,58,7,23,4,17.4,7.0,37.1,14.0,limited,25,
 "GPM Empire, LLC (Multi Brands) Petroleum Products Supply Agreement and Security Agreement",gpm-empire-llc-multi-brands-petroleum-products-supply-agreement-and-security-agreement,S6409,yes,18,3,4,0,,,,,insufficient,17,760050,9.0,Gasoline Stations with Convenience Stores,2026-09-30
 "Gracie Barra Brazilian Jiu Jitsu/Gracie Barra Franchising Systems, Inc. - franchise agreement",gracie-barra-brazilian-jiu-jitsu-gracie-barra-franchising-systems-inc-franchise-agreement,,no,11,0,2,0,,,,,insufficient,10,150000,10.0,Sports and Recreation Instruction,2026-09-30
 Grain and Berry Cafe,grain-and-berry-cafe,S3049,yes,22,0,1,0,,,,,insufficient,29,450500,10.25,Limited-Service Restaurants,2026-09-30
-Grand Master Samane's Pro Martial Arts,grand-master-samanes-pro-martial-arts,,no,26,6,14,4,28.6,11.7,54.6,16.4,limited,0,,,Sports and Recreation Instruction,2026-09-30
+Grand Master Samane's Pro Martial Arts,grand-master-samanes-pro-martial-arts,,no,26,6,14,4,28.6,11.7,54.6,16.4,limited,0,,,Home Health Care Services,2026-09-30
 Grandy's,grandys,,no,37,9,8,0,,,,,insufficient,0,,,Full-Service Restaurants,2026-09-30
 Granite Transformations (rebranding as Trend,granite-transformations-rebranding-as-trend,,no,12,2,10,2,20.0,5.7,51.0,16.3,limited,3,150000,11.25,Residential Remodelers,2026-09-30
 Graze Craze,graze-craze,,no,9,0,0,0,,,,,insufficient,11,129000,10.75,Caterers,2026-09-30
@@ -570,7 +570,7 @@ I Can'T Believe It's Yogurt,i-cant-believe-its-yogurt,,no,26,8,0,0,,,,,insuffici
 I Heart Mac & Cheese,i-heart-mac-and-cheese,,no,25,5,11,3,27.3,9.7,56.6,15.4,limited,20,446100,10.38,Limited-Service Restaurants,2026-09-30
 I Love Juice Bar,i-love-juice-bar,,no,14,2,14,2,14.3,4.0,39.9,2.3,limited,0,,,Snack and Nonalcoholic Beverage Bars,2026-09-30
 i9 Sports,i9-sports,S2011,yes,19,0,16,0,0.0,0.0,19.4,0.0,limited,3,217300,11.0,Fitness and Recreational Sports Centers,2026-09-30
-iCode,icode,S2012,yes,32,2,6,0,,,,,insufficient,30,268200,9.87,All Other Miscellaneous Schools and Instruction,2026-09-30
+iCode,icode,S2012,yes,32,2,6,0,,,,,insufficient,30,268200,9.87,Computer Training,2026-09-30
 iCRYO Franchise System LLC,icryo-franchise-system-llc,,no,38,0,9,0,,,,,insufficient,32,850000,10.0,Other Personal Care Services,2026-09-30
 iFoam,ifoam,S6700,yes,57,5,0,0,,,,,insufficient,62,639350,10.5,Drywall and Insulation Contractors,2026-09-30
 Iga Food Stores,iga-food-stores,,no,38,6,5,1,,,,,insufficient,0,,,Supermarkets and Other Grocery (except Convenience) Stores,2026-09-30
@@ -819,7 +819,7 @@ P J's Coffee and Tea Cafe,p-js-coffee-and-tea-cafe,,no,25,7,0,0,,,,,insufficient
 P.volve,p-volve,,no,12,0,0,0,,,,,insufficient,16,612050,10.12,Fitness and Recreational Sports Centers,2026-09-30
 Paciugo,paciugo,S2227,yes,12,6,11,6,54.5,28.0,78.7,34.7,limited,1,438500,9.75,Snack and Nonalcoholic Beverage Bars,2026-09-30
 PacWest Energy (Shell) Retail Sales Agreement,pacwest-energy-shell-retail-sales-agreement,,no,24,0,15,0,0.0,0.0,20.4,0.0,limited,10,3236000,8.25,Gasoline Stations with Convenience Stores,2026-09-30
-Padgett Business Services,padgett-business-services,,no,56,4,21,0,0.0,0.0,15.5,0.0,limited,7,424950,8.75,Other Accounting Services,2026-09-30
+Padgett Business Services,padgett-business-services,,no,56,4,21,0,0.0,0.0,15.5,0.0,limited,7,424950,8.75,Offices of Certified Public Accountants,2026-09-30
 Paint Nail Bar,paint-nail-bar,,no,22,1,12,1,8.3,1.5,35.4,7.3,limited,10,354000,8.75,Nail Salons,2026-09-30
 Painter Bros,painter-bros,S7347,yes,21,0,0,0,,,,,insufficient,25,225500,10.5,Painting and Wall Covering Contractors,2026-09-30
 Painter1,painter1,S4395,yes,13,1,4,1,,,,,insufficient,10,145000,10.25,Painting and Wall Covering Contractors,2026-09-30
@@ -919,7 +919,7 @@ Prose,prose,,no,18,0,14,0,0.0,0.0,21.5,0.0,limited,4,175000,6.0,Nail Salons,2026
 Puddle Pool Services,puddle-pool-services,S7902,yes,17,0,0,0,,,,,insufficient,20,201000,9.75,Other Services to Buildings and Dwellings,2026-09-30
 Pulp Juice and Smoothie Bar,pulp-juice-and-smoothie-bar,S2690,yes,61,0,35,0,0.0,0.0,9.9,0.0,rated,26,171950,10.25,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Pump It Up,pump-it-up,S1365,yes,98,15,21,1,4.8,0.8,22.7,1.4,limited,3,281700,8.01,All Other Amusement and Recreation Industries,2026-09-30
-Pur Life Medical,pur-life-medical,,no,10,1,0,0,,,,,insufficient,11,528700,10.75,Other Personal Care Services,2026-09-30
+Pur Life Medical,pur-life-medical,,no,10,1,0,0,,,,,insufficient,11,528700,10.75,Offices of All Other Miscellaneous Health Practitioners,2026-09-30
 Pure Barre,pure-barre,S2756,yes,172,4,121,4,3.3,1.3,8.2,4.2,rated,66,275800,9.5,Fitness and Recreational Sports Centers,2026-09-30
 Pure Green,pure-green,S6030,yes,44,0,0,0,,,,,insufficient,63,450500,9.5,Snack and Nonalcoholic Beverage Bars,2026-09-30
 "Pure Sweat Suana Studio, Pure Sweat & Float Studio",pure-sweat-suana-studio-pure-sweat-and-float-studio,S7070,yes,8,0,0,0,,,,,insufficient,10,350000,10.5,Other Personal Care Services,2026-09-30
@@ -951,7 +951,7 @@ Red Roof Inn,red-roof-inn,S1414,yes,376,3,265,1,0.4,0.1,2.1,0.1,rated,97,2595000
 Red Wing Shoes,red-wing-shoes,,no,18,1,17,1,5.9,1.0,27.0,3.9,limited,0,,,Shoe Stores,2026-09-30
 redbox+,redbox,S3562,yes,89,0,64,0,0.0,0.0,5.7,0.0,rated,25,800000,8.5,Other Waste Collection,2026-09-30
 Redline Athletics,redline-athletics,S1416,yes,58,9,31,9,29.0,16.1,46.6,24.8,rated,32,350000,9.38,Fitness and Recreational Sports Centers,2026-09-30
-Reis & Irvy's,reis-and-irvys,,no,29,3,29,3,10.3,3.6,26.4,2.5,limited,0,,,Vending Machine Operators,2026-09-30
+Reis & Irvy's,reis-and-irvys,,no,29,3,29,3,10.3,3.6,26.4,2.5,limited,0,,,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Relax The Back,relax-the-back,,no,50,10,10,0,0.0,0.0,27.8,0.0,limited,1,1222300,9.0,All Other Health and Personal Care Stores,2026-09-30
 Remax,remax,,no,57,5,5,0,,,,,insufficient,0,,,Offices of Real Estate Agents and Brokers,2026-09-30
 Renew Medic,renew-medic,S8072,yes,7,0,0,0,,,,,insufficient,11,464850,9.09,Residential Remodelers,2026-09-30
@@ -1006,7 +1006,7 @@ Scottish Inns,scottish-inns,S1535,yes,60,7,22,1,4.5,0.8,21.8,1.2,limited,8,12600
 Scout & Molly's,scout-and-mollys,S1536,yes,21,4,21,4,19.0,7.7,40.0,9.5,limited,0,,,Women's Clothing Stores,2026-09-30
 Screenmobile,screenmobile,S1537,yes,41,3,22,1,4.5,0.8,21.8,3.0,limited,18,187000,9.75,Other Building Material Dealers,2026-09-30
 SealMaster,sealmaster,,no,35,3,18,1,5.6,1.0,25.8,3.3,limited,1,1112500,10.0,Asphalt Paving Mixture and Block Manufacturing,2026-09-30
-Sears Authorized Hometown Stores (F/K/A Sears,sears-authorized-hometown-stores-f-k-a-sears,,no,17,4,16,4,25.0,10.2,49.5,9.5,limited,0,,,Household Appliance Stores,2026-09-30
+Sears Authorized Hometown Stores (F/K/A Sears,sears-authorized-hometown-stores-f-k-a-sears,,no,17,4,16,4,25.0,10.2,49.5,9.5,limited,0,,,Department Stores (except Discount Department Stores),2026-09-30
 Sears Catalog Store,sears-catalog-store,,no,119,15,0,0,,,,,insufficient,0,,,Household Appliance Stores,2026-09-30
 Security 101,security-101,,no,10,1,10,1,10.0,1.8,40.4,6.3,limited,0,,,Security Systems Services (except Locksmiths),2026-09-30
 "SEI Fuel Services, Inc (Multiple Brands) Motor Fuel Supply & Security Agreement",sei-fuel-services-inc-multiple-brands-motor-fuel-supply-and-security-agreement,S2436,yes,56,0,34,0,0.0,0.0,10.2,0.0,rated,28,1900000,7.75,Gasoline Stations with Convenience Stores,2026-09-30
@@ -1088,7 +1088,7 @@ StretchMed,stretchmed,S5767,yes,12,0,1,0,,,,,insufficient,11,187500,9.5,Fitness 
 Strickland Brothers 10 Minute Oil Change,strickland-brothers-10-minute-oil-change,,no,34,0,7,0,,,,,insufficient,32,325000,8.0,Automotive Oil Change and Lubrication Shops,2026-09-30
 Studio 6,studio-6,S1633,yes,49,1,32,1,3.1,0.6,15.7,2.3,rated,21,3592000,8.0,Hotels (except Casino Hotels) and Motels,2026-09-30
 Studio Pilates International,studio-pilates-international,S4412,yes,18,0,0,0,,,,,insufficient,25,426600,9.75,Fitness and Recreational Sports Centers,2026-09-30
-Style Encore,style-encore,S1635,yes,26,1,25,1,4.0,0.7,19.5,4.5,limited,1,208000,6.25,Used Merchandise Stores,2026-09-30
+Style Encore,style-encore,S1635,yes,26,1,25,1,4.0,0.7,19.5,4.5,limited,1,208000,6.25,Other Clothing Stores,2026-09-30
 Sub Zero Ice Cream,sub-zero-ice-cream,,no,16,9,15,9,60.0,35.7,80.2,31.1,limited,0,,,Snack and Nonalcoholic Beverage Bars,2026-09-30
 Submarina Sandwiches,submarina-sandwiches,,no,45,16,0,0,,,,,insufficient,0,,,Limited-Service Restaurants,2026-09-30
 Suburban Studios ES,suburban-studios-es,S1638,yes,29,0,8,0,,,,,insufficient,22,3162000,8.5,Hotels (except Casino Hotels) and Motels,2026-09-30
@@ -1255,7 +1255,7 @@ Valero Marketing and Supply Company (VMSC) - Branded Marketing Supply Agreement 
 Valhallan,valhallan,,no,9,0,0,0,,,,,insufficient,11,150000,10.75,Sports Teams and Clubs,2026-09-30
 "Valley Pacific Petroleum Services, Inc. – Contract of Sale – Branded Chevron Fuel and Lubricant Products and Related Services",valley-pacific-petroleum-services-inc-contract-of-sale-branded-chevron-fuel-and-lubricant-products-and-related-services,S2646,yes,19,0,9,0,,,,,insufficient,10,2006500,7.62,Gasoline Stations with Convenience Stores,2026-09-30
 Valvoline Instant Oil Change,valvoline-instant-oil-change,,no,54,3,16,0,0.0,0.0,19.4,0.0,limited,0,,,Automotive Oil Change and Lubrication Shops,2026-09-30
-Venture X,venture-x,,no,28,0,17,0,0.0,0.0,18.4,0.0,limited,11,1000000,10.25,Lessors of Nonresidential Buildings (except Miniwarehouses),2026-09-30
+Venture X,venture-x,,no,28,0,17,0,0.0,0.0,18.4,0.0,limited,11,1000000,10.25,Other Activities Related to Real Estate,2026-09-30
 Verlo Mattress,verlo-mattress,,no,9,0,0,0,,,,,insufficient,12,620000,11.0,Furniture Retailers,2026-09-30
 Victory Lane Quick Oil Change,victory-lane-quick-oil-change,S1866,yes,32,4,18,3,16.7,5.8,39.2,9.3,limited,9,1268000,8.25,Automotive Oil Change and Lubrication Shops,2026-09-30
 VIO Med Spa,vio-med-spa,S3671,yes,24,0,5,0,,,,,insufficient,24,906000,9.25,Other Personal Care Services,2026-09-30

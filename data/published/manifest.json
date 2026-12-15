@@ -1,6 +1,6 @@
 {
  "asof": "2026-09-30",
- "built_at": "2026-12-04T20:45:30Z",
+ "built_at": "2026-12-15T21:45:02Z",
  "counts": {
   "brand_pages": 1342,
   "brands_rated": 330,
@@ -17,7 +17,7 @@
   "directory": [
    "Franchise Directory Dec 4 2026.xlsx",
    303621,
-   "4a205-661d2e9407d00"
+   "9b75706fc16462cd5420dadbe4155f3e"
   ],
   "loans": [
    [
@@ -49,10 +49,10 @@
  "sources": {
   "directory": {
    "bytes": 303621,
-   "etag": "4a205-661d2e9407d00",
-   "last_modified": "Fri, 04 Dec 2026 18:19:04 GMT",
+   "etag": "9b75706fc16462cd5420dadbe4155f3e",
+   "last_modified": "Tue, 15 Dec 2026 01:45:45 GMT",
    "name": "Franchise Directory Dec 4 2026.xlsx",
-   "url": "https://legacy.sba.gov/sites/default/files/2026-12/Franchise%20Directory%20Dec%204%202026.xlsx"
+   "url": "https://cdn.www.sba.gov/app/uploads/2026/12/14204544/Franchise%20Directory%20Dec%204%202026.xlsx?download=1"
   },
   "directory_landing": "https://www.sba.gov/document/support-sba-franchise-directory",
   "loans": [
