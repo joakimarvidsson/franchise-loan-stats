@@ -290,3 +290,11 @@ def test_published_directory_list_is_consistent():
             assert r["disbursed"] == brands[r["slug"]]["all"]["disbursed"]
         else:
             assert r["disbursed"] == 0
+
+
+def test_directory_name_ignores_the_download_query():
+    from pipelines.sources import directory_name
+
+    url = "https://cdn.www.sba.gov/app/uploads/2026/12/14204544/Franchise%20Directory%20Dec%204%202026.xlsx?download=1"
+    assert directory_name(url) == "Franchise Directory Dec 4 2026.xlsx"
+    assert directory_name(url.split("?")[0]) == "Franchise Directory Dec 4 2026.xlsx"
