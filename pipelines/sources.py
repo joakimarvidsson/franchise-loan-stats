@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import unquote, urljoin
+from urllib.parse import unquote, urljoin, urlparse
 
 from . import common as c
 
@@ -75,6 +75,11 @@ def discover_loan_files() -> list[dict]:
     return files
 
 
+def directory_name(url: str) -> str:
+    """File name from the URL path only: the SBA CDN appends a ?download=1 query to the link."""
+    return unquote(urlparse(url).path.rsplit("/", 1)[1])
+
+
 def discover_directory() -> dict:
     r = c.http_get(c.DIRECTORY_PAGE)
     links = XLSX_RE.findall(r.text)
@@ -84,7 +89,7 @@ def discover_directory() -> dict:
     url = urljoin(r.url, links[0].replace("&amp;", "&"))
     head = c.http_head(url)
     return {
-        "name": unquote(url.rsplit("/", 1)[1]),
+        "name": directory_name(url),
         "url": url,
         "bytes": int(head.get("content-length", 0)),
         "etag": head.get("etag", "").strip('"'),
