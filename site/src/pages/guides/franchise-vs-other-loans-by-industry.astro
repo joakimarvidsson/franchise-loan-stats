@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { industries, asof, seasonedFrom, seasonedTo } from '../../lib/data';
+import { industrySplits, SPLIT_MIN } from '../../lib/findings';
+import { url, SITE } from '../../lib/site';
+import { fmtInt, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
+
+const rows = industrySplits(industries);
+const n = (c: string) => rows.filter((r) => r.cmp === c).length;
+const higher = rows.filter((r) => r.cmp === 'higher');
+const lower = rows.filter((r) => r.cmp === 'lower');
+const similar = n('similar');
+const win = fyRange(seasonedFrom, seasonedTo);
+const sum = (f: (r: any) => number) => rows.reduce((a, r) => a + f(r), 0);
+const fLoans = sum((r) => r.franchise.disbursed), fCo = sum((r) => r.franchise.charged_off);
+const oLoans = sum((r) => r.other.disbursed), oCo = sum((r) => r.other.charged_off);
+const label = { higher: 'Higher', lower: 'Lower', similar: 'Not clearly different', unknown: 'Not comparable' } as const;
+const pageUrl = new URL(url('/guides/franchise-vs-other-loans-by-industry/'), Astro.site).href;
+const citation = `${SITE.name}. "Franchise-coded and other SBA 7(a) loans, industry by industry." SBA data as of ${fmtDate(asof)}. ${pageUrl}`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'Franchise-coded and other SBA 7(a) loans: charge-off rates by industry',
+  description: `Charge-off rates of seasoned SBA 7(a) loans (approved ${win}) in ${rows.length} industries, split into loans coded to a franchise brand and all other loans, with 95% confidence intervals.`,
+  url: pageUrl, license: 'https://creativecommons.org/licenses/by/4.0/', dateModified: asof,
+  creator: { '@type': 'Organization', name: SITE.name, url: new URL(url('/'), Astro.site).href },
+  isBasedOn: 'https://data.sba.gov/dataset/7a-504-foia',
+}];
+---
+<Base title="Franchise-coded vs other SBA loans: charge-off rates by industry" description={`In ${higher.length} of ${rows.length} industries, SBA 7(a) loans coded to a franchise brand were charged off at a clearly higher rate than other loans in the same industry; in ${lower.length}, clearly lower. Full table with intervals.`} crumbs={[{ name: 'Guides', href: '/guides/' }, { name: 'Franchise vs other loans by industry' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>Franchise-coded and other SBA loans, industry by industry</h1>
+    <p class="lede">Are SBA loans to franchisees charged off more or less often than loans to other businesses in the same industry? In most industries the records can't tell the two apart. Where they can, the franchise-coded rate is more often higher than lower.</p>
+
+    <h2>The result</h2>
+    <p>{fmtInt(rows.length)} industries have at least {SPLIT_MIN} seasoned, disbursed SBA 7(a) loans both with a franchise code and without one (loans approved {win}, status as of {fmtDate(asof)}). Comparing the two groups' 95% confidence intervals:</p>
+    <ul>
+      <li>In <strong>{higher.length}</strong> industries, the charge-off rate of franchise-coded loans was higher and the intervals do not overlap.</li>
+      <li>In <strong>{lower.length}</strong>, it was lower and the intervals do not overlap.</li>
+      <li>In <strong>{similar}</strong>, the intervals overlap, so the data does not separate the two groups.</li>
+    </ul>
+    <p>Across these industries there are {fmtInt(fLoans)} franchise-coded loans ({fmtInt(fCo)} charged off) and {fmtInt(oLoans)} other loans ({fmtInt(oCo)} charged off). A pooled rate would mix industries with very different records, so the comparison is made within each industry.</p>
+
+    <h2>What this does and does not show</h2>
+    <ul>
+      <li>"Franchise-coded" means the loan carries an SBA franchise code. Some franchise loans are not coded, and coding practice has changed over time.</li>
+      <li>It is a record, not a cause. Loan size, borrower experience, lender and state mix can differ between the groups.</li>
+      <li>A charge-off rate of SBA loans is not a failure rate: a business can close and repay, or struggle and never charge off. See <a href={url('/guides/sba-charge-off-rate/')}>what a charge-off rate is</a>.</li>
+      <li>It says nothing about any single brand. Each <a href={url('/brands/')}>brand page</a> has its own record and interval.</li>
+    </ul>
+
+    <h2>Where the intervals separate</h2>
+    <p>Industries are sorted by the number of franchise-coded loans. Each industry links to its page, which also lists the franchise brands in it.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Industries where franchise-coded and other loans differ (non-overlapping 95% intervals), seasoned loans approved {win}</caption>
+      <thead><tr><th scope="col">Industry</th><th scope="col">Franchise-coded rate</th><th scope="col" class="num">Loans</th><th scope="col">Other loans rate</th><th scope="col" class="num">Loans</th><th scope="col">Franchise-coded rate is</th></tr></thead>
+      <tbody>
+        {[...higher, ...lower].map((r) => (
+          <tr><th scope="row"><a href={url(`/industries/${r.slug}/`)}>{r.name}</a></th><td>{fmtRate(r.franchise.rate)} ({fmtInterval(r.franchise.rate)})</td><td class="num">{fmtInt(r.franchise.disbursed)}</td><td>{fmtRate(r.other.rate)} ({fmtInterval(r.other.rate)})</td><td class="num">{fmtInt(r.other.disbursed)}</td><td>{label[r.cmp].toLowerCase()}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>All {fmtInt(rows.length)} industries compared</summary>
+    <div class="table-wrap">
+      <table>
+        <caption>Every industry with at least {SPLIT_MIN} seasoned loans on each side</caption>
+        <thead><tr><th scope="col">Industry</th><th scope="col">Franchise-coded rate</th><th scope="col" class="num">Loans</th><th scope="col">Other loans rate</th><th scope="col" class="num">Loans</th><th scope="col">Franchise-coded rate is</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row"><a href={url(`/industries/${r.slug}/`)}>{r.name}</a></th><td>{fmtRate(r.franchise.rate)} ({fmtInterval(r.franchise.rate)})</td><td class="num">{fmtInt(r.franchise.disbursed)}</td><td>{fmtRate(r.other.rate)} ({fmtInterval(r.other.rate)})</td><td class="num">{fmtInt(r.other.disbursed)}</td><td>{label[r.cmp].toLowerCase()}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="prose">
+    <h2>Method and reuse</h2>
+    <p>Rates are charged-off loans divided by disbursed loans, with Wilson 95% intervals, using the same seasoned cohort as the rest of the site. Two rates count as different only when their intervals do not overlap. The figures update with every SBA data refresh; the full <a href={url('/methodology/')}>methodology</a>, the <a href={url('/data/')}>downloadable data</a> and the code are public.</p>
+    <p>To cite this page: <code>{citation}</code> The data is CC BY 4.0. This site is independent and is not affiliated with or endorsed by the SBA.</p>
+  </div>
+</Base>

@@ -146,3 +146,25 @@ describe('which brand pages are indexable', () => {
     expect(off.size).toBeLessThan(allBrands.length);
   });
 });
+
+import { industrySplits, SPLIT_MIN } from '../src/lib/findings';
+import { industries as allIndustries } from '../src/lib/data';
+
+describe('franchise-coded vs other loans by industry', () => {
+  const r = (pct: number, lo: number, hi: number) => ({ pct, lo, hi });
+  const ind = (name: string, fd: number, od: number, fr: any, or: any) => ({ name, slug: name, seasoned_split: { franchise: { disbursed: fd, charged_off: 1, rate: fr }, non_franchise: { disbursed: od, charged_off: 1, rate: or } } });
+  it('keeps only industries with enough loans on both sides', () => {
+    const rows = industrySplits([ind('a', SPLIT_MIN, 100, r(5, 3, 8), r(5, 4, 6)), ind('b', SPLIT_MIN - 1, 100, r(5, 3, 8), r(5, 4, 6)), { name: 'c', slug: 'c' }]);
+    expect(rows.map((x) => x.name)).toEqual(['a']);
+  });
+  it('calls a difference only when intervals do not overlap', () => {
+    const rows = industrySplits([ind('hi', 50, 50, r(20, 15, 25), r(5, 3, 8)), ind('lo', 40, 50, r(2, 1, 3), r(5, 4, 6)), ind('same', 30, 50, r(5, 3, 8), r(6, 4, 9))]);
+    expect(Object.fromEntries(rows.map((x) => [x.name, x.cmp]))).toEqual({ hi: 'higher', lo: 'lower', same: 'similar' });
+    expect(rows[0].name).toBe('hi');
+  });
+  it('runs on the published data', () => {
+    const rows = industrySplits(allIndustries);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const x of rows) expect(x.franchise.disbursed).toBeGreaterThanOrEqual(SPLIT_MIN);
+  });
+});
