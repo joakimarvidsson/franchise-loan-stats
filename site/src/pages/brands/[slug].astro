@@ -8,6 +8,7 @@ import { url } from '../../lib/site';
 import { fmtInt, fmtUsd, fmtUsdFull, fmtPct, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
 import { brandChart } from '../../lib/brandChart';
 import { SITE } from '../../lib/site';
+import { brandIndexable } from '../../lib/indexing';
 import { brandSummary, brandTitle, brandDescription, compareRates, comparePhrase, STATE_NAMES } from '../../lib/text';
 
 export function getStaticPaths() {
@@ -67,7 +68,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={brandTitle(b)} bareTitle description={brandDescription(b)} crumbs={[{ name: 'Brands', href: '/brands/' }, { name: b.name }]} jsonLd={jsonLd}>
+<Base title={brandTitle(b)} bareTitle description={brandDescription(b)} crumbs={[{ name: 'Brands', href: '/brands/' }, { name: b.name }]} jsonLd={jsonLd} noindex={!brandIndexable(b)}>
   <h1>{b.name} franchise: SBA loan record</h1>
   <p class="lede">{brandSummary(b, franchiseRate)}</p>
 
