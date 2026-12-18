@@ -26,6 +26,7 @@ const titles = new Map();
 const descs = new Map();
 let links = 0;
 let redirects = 0;
+const noindexPages = new Set();
 for (const p of pages) {
   const html = fs.readFileSync(p, 'utf-8');
   const rel = path.relative(dist, p);
@@ -36,6 +37,7 @@ for (const p of pages) {
     if (exists(refresh[1]) !== true) errors.push(`${rel}: redirect to missing page ${refresh[1]}`);
     continue;
   }
+  if (/<meta name="robots" content="noindex"/.test(html)) noindexPages.add(rel);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
@@ -66,6 +68,18 @@ for (const [d, ps] of descs) if (ps.length > 1) errors.push(`duplicate descripti
 for (const f of ['sitemap-index.xml', 'robots.txt', 'data/brands-index.json', 'data/franchise-loan-stats-brands.csv', 'favicon.svg', 'og.png', '404.html']) {
   if (!fs.existsSync(path.join(dist, f))) errors.push(`missing ${f}`);
 }
+// The sitemap lists only pages that may be indexed, and every one of those must be in it.
+const sitemapPaths = new Set();
+for (const f of fs.readdirSync(dist).filter((f) => /^sitemap-\d+\.xml$/.test(f))) {
+  for (const m of fs.readFileSync(path.join(dist, f), 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    let p = new URL(m[1]).pathname.slice(base.length).replace(/^\//, '');
+    sitemapPaths.add(p + (p === '' || p.endsWith('/') ? 'index.html' : ''));
+  }
+}
+if (!sitemapPaths.size) errors.push('sitemap lists no pages');
+for (const p of sitemapPaths) if (noindexPages.has(p)) errors.push(`${p}: noindex page listed in the sitemap`);
+const brandPages = pages.map((p) => path.relative(dist, p)).filter((r) => /^brands\/[^/]+\/index\.html$/.test(r));
+for (const r of brandPages) if (!noindexPages.has(r) && !sitemapPaths.has(r) && !fs.readFileSync(path.join(dist, r), 'utf-8').includes('http-equiv="refresh"')) errors.push(`${r}: indexable brand page missing from the sitemap`);
 if (pages.length - redirects < 1500) errors.push(`only ${pages.length - redirects} content pages built`);
 
 if (errors.length) {
@@ -73,4 +87,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 60)) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`check-dist: ok — ${pages.length - redirects} pages, ${redirects} redirects, ${links} internal links verified`);
+console.log(`check-dist: ok — ${pages.length - redirects} pages, ${redirects} redirects, ${links} internal links verified, ${noindexPages.size} noindex, ${sitemapPaths.size} in sitemap`);

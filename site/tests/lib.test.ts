@@ -129,3 +129,20 @@ describe('lender name clashes', () => {
     expect(lenderSearchName(a, [a, b])).toBe('Example Bank');
   });
 });
+
+import { brandIndexable, noindexBrandSlugs } from '../src/lib/indexing';
+import { brands as allBrands } from '../src/lib/data';
+
+describe('which brand pages are indexable', () => {
+  it('indexes a brand only when it has a seasoned rate', () => {
+    expect(brandIndexable({ seasoned: { rate: { pct: 5, lo: 3, hi: 8 } } })).toBe(true);
+    expect(brandIndexable({ seasoned: { rate: null } })).toBe(false);
+    expect(brandIndexable({ seasoned: null })).toBe(false);
+    expect(brandIndexable(undefined)).toBe(false);
+  });
+  it('follows the published data: every rated or limited brand stays indexable', () => {
+    const off = noindexBrandSlugs(allBrands);
+    for (const b of allBrands) expect(off.has(b.slug)).toBe(!b.seasoned?.rate);
+    expect(off.size).toBeLessThan(allBrands.length);
+  });
+});
