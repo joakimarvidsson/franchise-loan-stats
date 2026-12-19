@@ -192,3 +192,23 @@ describe('brands compared with the all-franchise rate', () => {
     expect(rows.every((r) => r.disbursed >= 30)).toBe(true);
   });
 });
+
+import { wilsonPct, statesVsRest } from '../src/lib/findings';
+import { states as allStates, summary as sum0 } from '../src/lib/data';
+
+describe('states compared with the rest of the country', () => {
+  it('wilson matches the pipeline formula on a known case', () => {
+    // 11 of 50, as in industries.json: 22.0% (12.8–35.2)
+    expect(wilsonPct(11, 50)).toEqual({ pct: 22, lo: 12.8, hi: 35.2 });
+    expect(wilsonPct(0, 0)).toBeNull();
+  });
+  it('compares each state with the others pooled', () => {
+    const rows = statesVsRest([{ name: 'A', slug: 'a', seasoned: { disbursed: 100, charged_off: 30, rate: wilsonPct(30, 100) } }], { disbursed: 1100, charged_off: 80 });
+    expect(rows[0].rest).toEqual(wilsonPct(50, 1000));
+    expect(rows[0].cmp).toBe('higher');
+  });
+  it('runs on the published data', () => {
+    const rows = statesVsRest(allStates, sum0.franchise.seasoned);
+    expect(rows.length).toBeGreaterThan(40);
+  });
+});
