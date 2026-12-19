@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brands, franchiseRate, summary, asof, seasonedFrom, seasonedTo } from '../../lib/data';
+import { brandsVsFranchise, quantile } from '../../lib/findings';
+import { url, SITE } from '../../lib/site';
+import { fmtInt, fmtPct, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
+
+const rows = brandsVsFranchise(brands, franchiseRate);
+const higher = rows.filter((r) => r.cmp === 'higher');
+const lower = rows.filter((r) => r.cmp === 'lower');
+const similar = rows.filter((r) => r.cmp === 'similar');
+const pcts = rows.map((r) => r.rate.pct);
+const q10 = quantile(pcts, 0.1), q50 = quantile(pcts, 0.5), q90 = quantile(pcts, 0.9);
+const share = (k: number) => fmtPct((100 * k) / rows.length);
+const covered = rows.reduce((a, r) => a + r.disbursed, 0);
+const win = fyRange(seasonedFrom, seasonedTo);
+const minN = summary.thresholds.rated_min;
+const pageUrl = new URL(url('/guides/how-much-franchise-brands-differ/'), Astro.site).href;
+const citation = `${SITE.name}. "How much do franchise brands' SBA loan records differ?" SBA data as of ${fmtDate(asof)}. ${pageUrl}`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'SBA 7(a) charge-off rates of franchise brands compared with all franchise loans',
+  description: `Charge-off rates of seasoned SBA 7(a) loans (approved ${win}) for ${rows.length} franchise brands with at least ${minN} loans, each compared with the rate for all franchise-coded loans using 95% confidence intervals.`,
+  url: pageUrl, license: 'https://creativecommons.org/licenses/by/4.0/', dateModified: asof,
+  creator: { '@type': 'Organization', name: SITE.name, url: new URL(url('/'), Astro.site).href },
+  isBasedOn: 'https://data.sba.gov/dataset/7a-504-foia',
+}];
+const table = (list: typeof rows) => list;
+---
+<Base title="How much do franchise brands' SBA loan records differ?" description={`Of ${rows.length} franchise brands with at least ${minN} seasoned SBA 7(a) loans, ${similar.length} cannot be told apart from the ${fmtPct(franchiseRate.pct)} all-franchise charge-off rate. ${lower.length} are clearly lower and ${higher.length} clearly higher.`} crumbs={[{ name: 'Guides', href: '/guides/' }, { name: 'How much brands differ' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>How much do franchise brands' SBA loan records differ?</h1>
+    <p class="lede">For most franchise brands with enough loans to judge, the SBA record can't be told apart from the average for all franchise loans. A minority sit clearly above or below it, and those differences are large.</p>
+
+    <h2>The result</h2>
+    <p>{fmtInt(rows.length)} brands have at least {minN} seasoned, disbursed SBA 7(a) loans (approved {win}, status as of {fmtDate(asof)}). Together they hold {fmtInt(covered)} of the {fmtInt(summary.franchise.seasoned.disbursed)} seasoned franchise-coded loans. The charge-off rate for all franchise-coded loans in that window is {fmtRate(franchiseRate)} (95% interval {fmtInterval(franchiseRate)}). Compared with it:</p>
+    <ul>
+      <li><strong>{fmtInt(similar.length)}</strong> brands ({share(similar.length)}) have an interval that overlaps the all-franchise interval, so the data does not separate them from the average.</li>
+      <li><strong>{fmtInt(lower.length)}</strong> ({share(lower.length)}) have a rate lower than the all-franchise rate, with intervals that do not overlap.</li>
+      <li><strong>{fmtInt(higher.length)}</strong> ({share(higher.length)}) have a rate higher than the all-franchise rate, with intervals that do not overlap.</li>
+    </ul>
+    <p>The spread is wide. The median brand's rate is {fmtPct(q50)}; one brand in ten is at {fmtPct(q10)} or below, and one in ten is at {fmtPct(q90)} or above.</p>
+
+    <h2>What this does and does not show</h2>
+    <ul>
+      <li>It is the record of SBA loans to each brand's franchisees, not a rating of the brand. Loan size, location, lender, borrower experience and the years a brand grew all shape it.</li>
+      <li>A charge-off rate of SBA loans is not a failure rate. See <a href={url('/guides/sba-charge-off-rate/')}>what a charge-off rate is</a>.</li>
+      <li>Brands with fewer than {minN} seasoned loans are left out here; their intervals are too wide to compare. Their pages still show what records exist.</li>
+      <li>To compare two specific brands fairly, use the <a href={url('/compare/')}>compare tool</a> and the <a href={url('/guides/compare-two-franchise-brands/')}>comparison guide</a>.</li>
+    </ul>
+
+    <h2>Brands whose rate is clearly different</h2>
+    <p>Sorted by number of seasoned loans. Each name links to the brand's full record. The <a href={url('/rankings/')}>rankings</a> list every brand with enough loans.</p>
+  </div>
+  {[{ title: `Lower than the all-franchise rate (${fmtInt(lower.length)} brands)`, list: table(lower) }, { title: `Higher than the all-franchise rate (${fmtInt(higher.length)} brands)`, list: table(higher) }].map((t) => (
+    <details>
+      <summary>{t.title}</summary>
+      <div class="table-wrap">
+        <table>
+          <caption>{t.title}, seasoned SBA 7(a) loans approved {win}</caption>
+          <thead><tr><th scope="col">Brand</th><th scope="col" class="num">Seasoned loans</th><th scope="col" class="num">Charged off</th><th scope="col">Charge-off rate (95% interval)</th></tr></thead>
+          <tbody>
+            {t.list.map((r) => (
+              <tr><th scope="row"><a href={url(`/brands/${r.slug}/`)}>{r.name}</a></th><td class="num">{fmtInt(r.disbursed)}</td><td class="num">{fmtInt(r.charged_off)}</td><td>{fmtRate(r.rate)} ({fmtInterval(r.rate)})</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))}
+  <div class="prose">
+    <h2>Method and reuse</h2>
+    <p>Rates are charged-off loans divided by disbursed loans, with Wilson 95% intervals. Two rates count as different only when their intervals do not overlap. The figures update with every SBA data refresh. The <a href={url('/methodology/')}>methodology</a>, the <a href={url('/data/')}>downloadable data</a> and the code are public.</p>
+    <p>To cite this page: <code>{citation}</code> The data is CC BY 4.0. This site is independent and is not affiliated with or endorsed by the SBA.</p>
+  </div>
+</Base>

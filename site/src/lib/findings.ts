@@ -22,3 +22,20 @@ export function industrySplits(industries: any[]): SplitRow[] {
   }
   return rows.sort((a, b) => b.franchise.disbursed - a.franchise.disbursed);
 }
+
+export type BrandVsAll = { name: string; slug: string; disbursed: number; charged_off: number; rate: any; cmp: ReturnType<typeof compareRates> };
+
+/** Brands with a rated seasoned record (enough loans to rank), each compared with the all-franchise rate by interval overlap. */
+export function brandsVsFranchise(brands: any[], franchiseRate: any): BrandVsAll[] {
+  return brands
+    .filter((b) => b.seasoned?.tier === 'rated' && b.seasoned.rate)
+    .map((b) => ({ name: b.name, slug: b.slug, disbursed: b.seasoned.disbursed, charged_off: b.seasoned.charged_off, rate: b.seasoned.rate, cmp: compareRates(b.seasoned.rate, franchiseRate) }))
+    .sort((a, b) => b.disbursed - a.disbursed);
+}
+
+/** Value at quantile q (0..1) of a list of numbers, nearest-rank. */
+export function quantile(xs: number[], q: number): number {
+  const s = [...xs].sort((a, b) => a - b);
+  if (!s.length) return NaN;
+  return s[Math.min(s.length - 1, Math.max(0, Math.ceil(q * s.length) - 1))];
+}
