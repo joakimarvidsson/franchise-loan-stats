@@ -168,3 +168,27 @@ describe('franchise-coded vs other loans by industry', () => {
     for (const x of rows) expect(x.franchise.disbursed).toBeGreaterThanOrEqual(SPLIT_MIN);
   });
 });
+
+import { brandsVsFranchise, quantile } from '../src/lib/findings';
+import { franchiseRate } from '../src/lib/data';
+
+describe('brands compared with the all-franchise rate', () => {
+  it('quantile uses nearest rank', () => {
+    expect(quantile([5, 1, 3, 2, 4], 0.5)).toBe(3);
+    expect(quantile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.1)).toBe(1);
+    expect(quantile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.9)).toBe(9);
+    expect(Number.isNaN(quantile([], 0.5))).toBe(true);
+  });
+  it('compares only rated brands, by interval overlap', () => {
+    const bench = { pct: 7.7, lo: 7.5, hi: 8.0 };
+    const b = (slug: string, tier: string, rate: any, n = 50) => ({ name: slug, slug, seasoned: { tier, rate, disbursed: n, charged_off: 1 } });
+    const rows = brandsVsFranchise([b('hi', 'rated', { pct: 20, lo: 12, hi: 30 }, 60), b('lo', 'rated', { pct: 1, lo: 0.2, hi: 4 }), b('mid', 'rated', { pct: 8, lo: 5, hi: 12 }), b('few', 'limited', { pct: 30, lo: 15, hi: 50 })], bench);
+    expect(Object.fromEntries(rows.map((r) => [r.slug, r.cmp]))).toEqual({ hi: 'higher', lo: 'lower', mid: 'similar' });
+    expect(rows[0].slug).toBe('hi');
+  });
+  it('runs on the published data', () => {
+    const rows = brandsVsFranchise(allBrands, franchiseRate);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.disbursed >= 30)).toBe(true);
+  });
+});
