@@ -39,3 +39,26 @@ export function quantile(xs: number[], q: number): number {
   if (!s.length) return NaN;
   return s[Math.min(s.length - 1, Math.max(0, Math.ceil(q * s.length) - 1))];
 }
+
+/** Wilson 95% interval for k of n, in percent (same formula as pipelines/common.py). */
+export function wilsonPct(k: number, n: number, z = 1.959964): { pct: number; lo: number; hi: number } | null {
+  if (!n) return null;
+  const p = k / n, d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  const r1 = (x: number) => Math.round(x * 1000) / 10;
+  return { pct: r1(p), lo: r1(Math.max(0, c - h)), hi: r1(Math.min(1, c + h)) };
+}
+
+export type StateVsRest = { name: string; slug: string; disbursed: number; charged_off: number; rate: any; rest: any; cmp: ReturnType<typeof compareRates> };
+
+/** Each state's seasoned franchise-coded rate compared with all other states' loans pooled (so a large state is not compared with itself). */
+export function statesVsRest(states: any[], national: { disbursed: number; charged_off: number }): StateVsRest[] {
+  return states
+    .filter((s) => s.seasoned?.rate && s.seasoned.disbursed > 0)
+    .map((s) => {
+      const rest = wilsonPct(national.charged_off - s.seasoned.charged_off, national.disbursed - s.seasoned.disbursed);
+      return { name: s.name, slug: s.slug, disbursed: s.seasoned.disbursed, charged_off: s.seasoned.charged_off, rate: s.seasoned.rate, rest, cmp: compareRates(s.seasoned.rate, rest) };
+    })
+    .sort((a, b) => b.disbursed - a.disbursed);
+}

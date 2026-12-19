@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import { states, summary, franchiseRate, asof, seasonedFrom, seasonedTo } from '../../lib/data';
+import { statesVsRest } from '../../lib/findings';
+import { url, SITE } from '../../lib/site';
+import { fmtInt, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
+
+const nat = summary.franchise.seasoned;
+const rows = statesVsRest(states, nat);
+const higher = rows.filter((r) => r.cmp === 'higher');
+const lower = rows.filter((r) => r.cmp === 'lower');
+const similar = rows.filter((r) => r.cmp === 'similar');
+const differ = [...higher, ...lower];
+const win = fyRange(seasonedFrom, seasonedTo);
+const names = (l: typeof rows) => l.map((r) => r.name).join(', ');
+const label = { higher: 'higher', lower: 'lower', similar: 'not clearly different', unknown: 'not comparable' } as const;
+const pageUrl = new URL(url('/guides/franchise-loans-by-state/'), Astro.site).href;
+const citation = `${SITE.name}. "Franchise SBA loan charge-off rates by state." SBA data as of ${fmtDate(asof)}. ${pageUrl}`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'Charge-off rates of franchise-coded SBA 7(a) loans by state',
+  description: `Charge-off rates of seasoned franchise-coded SBA 7(a) loans (approved ${win}) for ${rows.length} states and territories, each compared with all other states pooled, with 95% confidence intervals.`,
+  url: pageUrl, license: 'https://creativecommons.org/licenses/by/4.0/', dateModified: asof,
+  creator: { '@type': 'Organization', name: SITE.name, url: new URL(url('/'), Astro.site).href },
+  isBasedOn: 'https://data.sba.gov/dataset/7a-504-foia',
+}];
+---
+<Base title="Franchise SBA loan charge-off rates by state, compared" description={`In ${similar.length} of ${rows.length} states, the charge-off rate of franchise-coded SBA 7(a) loans can't be told apart from the rest of the country. ${lower.length} are clearly lower and ${higher.length} clearly higher. Full table with intervals.`} crumbs={[{ name: 'Guides', href: '/guides/' }, { name: 'Franchise loans by state' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>Franchise SBA loan charge-off rates by state</h1>
+    <p class="lede">Does where a franchise is financed show up in how its SBA loans ended? In most states the record can't be told apart from the rest of the country. A few large states differ clearly.</p>
+
+    <h2>The result</h2>
+    <p>Each state's seasoned franchise-coded SBA 7(a) loans (approved {win}, status as of {fmtDate(asof)}) are compared with the loans in all other states combined, so a large state is not compared with itself. Nationally, {fmtInt(nat.charged_off)} of {fmtInt(nat.disbursed)} such loans were charged off ({fmtRate(franchiseRate)}).</p>
+    <ul>
+      <li><strong>{similar.length}</strong> of {rows.length} states and territories: the intervals overlap, so the data does not separate them from the rest of the country.</li>
+      <li><strong>{lower.length}</strong> have a lower charge-off rate with non-overlapping intervals: {names(lower)}.</li>
+      <li><strong>{higher.length}</strong> have a higher charge-off rate with non-overlapping intervals: {names(higher)}.</li>
+    </ul>
+
+    <h2>What this does and does not show</h2>
+    <ul>
+      <li>State is where the borrower is located in the SBA file. Brand, industry and loan-size mix differ by state, and those can drive a state's rate as much as anything local.</li>
+      <li>Small states have wide intervals, which is why most of them can't be separated from the rest.</li>
+      <li>A charge-off rate of SBA loans is not a failure rate. See <a href={url('/guides/sba-charge-off-rate/')}>what a charge-off rate is</a>.</li>
+    </ul>
+
+    <h2>States that differ</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>States whose franchise-coded charge-off rate differs from the rest of the country (non-overlapping 95% intervals), loans approved {win}</caption>
+      <thead><tr><th scope="col">State</th><th scope="col" class="num">Seasoned loans</th><th scope="col">State rate (95% interval)</th><th scope="col">Rest of country (95% interval)</th><th scope="col">State rate is</th></tr></thead>
+      <tbody>
+        {differ.map((r) => (
+          <tr><th scope="row"><a href={url(`/states/${r.slug}/`)}>{r.name}</a></th><td class="num">{fmtInt(r.disbursed)}</td><td>{fmtRate(r.rate)} ({fmtInterval(r.rate)})</td><td>{fmtRate(r.rest)} ({fmtInterval(r.rest)})</td><td>{label[r.cmp]}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>All {rows.length} states and territories</summary>
+    <div class="table-wrap">
+      <table>
+        <caption>Every state's franchise-coded charge-off rate compared with the rest of the country</caption>
+        <thead><tr><th scope="col">State</th><th scope="col" class="num">Seasoned loans</th><th scope="col">State rate (95% interval)</th><th scope="col">Rest of country (95% interval)</th><th scope="col">State rate is</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row"><a href={url(`/states/${r.slug}/`)}>{r.name}</a></th><td class="num">{fmtInt(r.disbursed)}</td><td>{fmtRate(r.rate)} ({fmtInterval(r.rate)})</td><td>{fmtRate(r.rest)} ({fmtInterval(r.rest)})</td><td>{label[r.cmp]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="prose">
+    <h2>Method and reuse</h2>
+    <p>Rates are charged-off loans divided by disbursed loans, with Wilson 95% intervals. The rest-of-country rate pools every other state's seasoned franchise-coded loans. Two rates count as different only when their intervals do not overlap. The figures update with every SBA data refresh. The <a href={url('/methodology/')}>methodology</a>, the <a href={url('/data/')}>downloadable data</a> and the code are public.</p>
+    <p>To cite this page: <code>{citation}</code> The data is CC BY 4.0. This site is independent and is not affiliated with or endorsed by the SBA.</p>
+  </div>
+</Base>
