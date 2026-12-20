@@ -62,3 +62,10 @@ export function statesVsRest(states: any[], national: { disbursed: number; charg
     })
     .sort((a, b) => b.disbursed - a.disbursed);
 }
+
+/** The finding pages, for linking from hub pages. Titles carry no figures; the pages compute them. */
+export const FINDINGS = [
+  { path: '/guides/how-much-franchise-brands-differ/', title: "How much franchise brands' SBA loan records differ", blurb: 'Most brands with enough loans cannot be told apart from the all-franchise rate.' },
+  { path: '/guides/franchise-vs-other-loans-by-industry/', title: 'Franchise-coded and other SBA loans, industry by industry', blurb: 'Where loans coded to a franchise brand were charged off more or less often than other loans in the same industry.' },
+  { path: '/guides/franchise-loans-by-state/', title: 'Franchise SBA loan charge-off rates by state', blurb: "Which states' franchise loans differ from the rest of the country." },
+];

@@ -29,6 +29,7 @@ const datasetLd = {
     { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(url('/data/franchise-loan-stats-brands.csv'), Astro.site).href },
   ],
 };
+import { FINDINGS } from '../../lib/findings';
 ---
 <Base title="Download the data" description={`Free CSV of SBA 7(a) loan outcomes for ${fmtInt(brands.length)} franchise brands: loan counts, charge-off rates with confidence intervals, typical loan size. Public-domain source data as of ${fmtDate(asof)}.`} crumbs={[{ name: 'Data' }]} jsonLd={[datasetLd]}>
   <div class="prose">
@@ -63,6 +64,8 @@ const datasetLd = {
         {changeEditions.some((e: any) => e.to === changes.to) && <p><a href={url(`/changes/${changes.to}/`)}>Full change report for {fmtDate(changes.to)}</a></p>}
       </>
     )}
+    <h2>Analysis built on this data</h2>
+    <ul>{FINDINGS.map((f) => <li><a href={url(f.path)}>{f.title}</a></li>)}</ul>
     <h2>Citing</h2>
     <p>Franchise Loan Stats, "SBA 7(a) loan outcomes by franchise brand", data as of {fmtDate(asof)}, computed from U.S. Small Business Administration 7(a) FOIA loan data.</p>
   </div>
