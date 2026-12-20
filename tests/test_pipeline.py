@@ -184,12 +184,13 @@ def built(tmp_path_factory):
         ws.append([f"S{2000 + i}", f"Filler Brand {i}", "Y", "Y", "01/02/2020", None, None, 10 + i])
     x = d / "Franchise Directory test.xlsx"
     wb.save(x)
-    old_all, old_ind = aggregate.BRAND_PAGE_MIN_ALL, aggregate.INDUSTRY_PAGE_MIN
+    old_all, old_ind, old_len = aggregate.BRAND_PAGE_MIN_ALL, aggregate.INDUSTRY_PAGE_MIN, aggregate.LENDER_PAGE_MIN
     aggregate.INDUSTRY_PAGE_MIN = 10
+    aggregate.LENDER_PAGE_MIN = 5
     try:
         out = aggregate.build([p], x, date(2026, 9, 30))
     finally:
-        aggregate.BRAND_PAGE_MIN_ALL, aggregate.INDUSTRY_PAGE_MIN = old_all, old_ind
+        aggregate.BRAND_PAGE_MIN_ALL, aggregate.INDUSTRY_PAGE_MIN, aggregate.LENDER_PAGE_MIN = old_all, old_ind, old_len
     return out
 
 
@@ -230,6 +231,22 @@ def test_industry_franchise_split_adds_up(built):
         assert sp["franchise"]["charged_off"] + sp["non_franchise"]["charged_off"] == i["seasoned"]["charged_off"]
         for side in sp.values():
             assert (side["rate"] is None) == (side["disbursed"] < 10)
+
+
+def test_lender_seasoned_record(built):
+    (l,) = [x for x in built["lenders"] if x["slug"] == "first-test-bank"]
+    s = l["seasoned"]
+    # franchise-coded loans approved FY2012-2021 at this bank: 36 PIF + 4 charged off (cancelled and
+    # pre-window legacy loans excluded; the placeholder TEMPORARY loans are not franchise-coded brands)
+    assert (s["from_fy"], s["to_fy"]) == (2012, 2021)
+    assert s["disbursed"] == 40 and s["charged_off"] == 4 and s["rate"]["pct"] == 10.0 and s["tier"] == "rated"
+
+
+def test_lender_seasoned_rate_needs_the_minimum_sample():
+    assert aggregate._lender_seasoned({"d": 9, "co": 1}, 2012, 2021)["rate"] is None
+    assert aggregate._lender_seasoned(None, 2012, 2021) == {"from_fy": 2012, "to_fy": 2021, "disbursed": 0,
+                                                             "charged_off": 0, "rate": None, "tier": "insufficient"}
+    assert aggregate._lender_seasoned({"d": 10, "co": 1}, 2012, 2021)["rate"] is not None
 
 
 # ---------------------------------------------------------------- validation gates
