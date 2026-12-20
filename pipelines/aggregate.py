@@ -129,6 +129,13 @@ def _tier(n: int) -> str:
     return "rated" if n >= RATED_MIN else ("limited" if n >= LIMITED_MIN else "insufficient")
 
 
+def _lender_seasoned(r: dict | None, s_lo: int, s_hi: int) -> dict:
+    """A lender's seasoned franchise-coded record; a rate only from LIMITED_MIN disbursed loans (rule 4)."""
+    d, co = (r["d"], r["co"]) if r else (0, 0)
+    return {"from_fy": s_lo, "to_fy": s_hi, "disbursed": d, "charged_off": co,
+            "rate": _rate(co, d) if d >= LIMITED_MIN else None, "tier": _tier(d)}
+
+
 def _r(x, nd=0):
     if x is None:
         return None
@@ -481,6 +488,14 @@ def build(csv_paths: list[Path], directory_xlsx: Path, asof: date, db_path: str 
                 from fl where lender is not null and status<>'CANCLD' and fy >= {w_lo} group by 1"""
         )
     }
+    # Seasoned franchise-coded record per lender (same cohort and rules as brands).
+    l_seasoned = {
+        r["lender"]: r
+        for r in rows(
+            f"""select lender, count(*) filter (where disb) d, count(*) filter (where status='CHGOFF') co
+                from fl where lender is not null and fy between {s_lo} and {s_hi} group by 1"""
+        )
+    }
     l_brands = defaultdict(list)
     for r in rows(
         f"""select * from (select lender, brand, count(*) loans, sum(amt) gross,
@@ -527,6 +542,7 @@ def build(csv_paths: list[Path], directory_xlsx: Path, asof: date, db_path: str 
             "all": {"loans": m["loans10"], "gross": _r(m["gross10"]), "loans_recent": m["loans5"],
                     "median_loan_recent": _r(m["med_loan"]), "median_rate_recent": _r(m["med_rate"], 2)},
             "franchise_share_pct": round(100 * f["loans"] / m["loans10"]) if m["loans10"] else None,
+            "seasoned": _lender_seasoned(l_seasoned.get(key), s_lo, s_hi),
             "brands": [{"slug": slug_of[b], "name": name_of[b], "loans": n, "gross": g}
                        for b, n, g in l_brands.get(key, []) if b in slug_of],
             "states": l_states.get(key, []),
