@@ -212,3 +212,21 @@ describe('states compared with the rest of the country', () => {
     expect(rows.length).toBeGreaterThan(40);
   });
 });
+
+import { lendersVsRest } from '../src/lib/findings';
+import { lenders as allLenders } from '../src/lib/data';
+
+describe('lenders compared with other lenders', () => {
+  it('keeps only rated lenders and pools the others', () => {
+    const l = (slug: string, tier: string, d: number, co: number) => ({ name: slug, slug, seasoned: { tier, disbursed: d, charged_off: co, rate: wilsonPct(co, d) } });
+    const rows = lendersVsRest([l('a', 'rated', 200, 2), l('b', 'limited', 20, 10)], { disbursed: 2200, charged_off: 202 });
+    expect(rows.map((r) => r.slug)).toEqual(['a']);
+    expect(rows[0].rest).toEqual(wilsonPct(200, 2000));
+    expect(rows[0].cmp).toBe('lower');
+  });
+  it('runs on the published data', () => {
+    const rows = lendersVsRest(allLenders, sum0.franchise.seasoned);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.disbursed >= 30)).toBe(true);
+  });
+});

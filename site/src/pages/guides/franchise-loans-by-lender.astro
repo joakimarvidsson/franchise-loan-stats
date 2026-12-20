@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lenders, summary, franchiseRate, asof, seasonedFrom, seasonedTo } from '../../lib/data';
+import { lendersVsRest } from '../../lib/findings';
+import { url, SITE } from '../../lib/site';
+import { fmtInt, fmtRate, fmtInterval, fmtDate, fyRange } from '../../lib/format';
+
+const nat = summary.franchise.seasoned;
+const rows = lendersVsRest(lenders, nat);
+const minN = summary.thresholds.rated_min;
+const covered = rows.reduce((a, r) => a + r.disbursed, 0);
+const higher = rows.filter((r) => r.cmp === 'higher');
+const lower = rows.filter((r) => r.cmp === 'lower');
+const similar = rows.filter((r) => r.cmp === 'similar');
+const differ = [...higher, ...lower];
+const win = fyRange(seasonedFrom, seasonedTo);
+const label = { higher: 'higher', lower: 'lower', similar: 'not clearly different', unknown: 'not comparable' } as const;
+const pageUrl = new URL(url('/guides/franchise-loans-by-lender/'), Astro.site).href;
+const citation = `${SITE.name}. "Franchise SBA loan charge-off rates by lender." SBA data as of ${fmtDate(asof)}. ${pageUrl}`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'Charge-off rates of franchise-coded SBA 7(a) loans by lender',
+  description: `Charge-off rates of seasoned franchise-coded SBA 7(a) loans (approved ${win}) for ${rows.length} lenders with at least ${minN} such loans, each compared with all other lenders' loans pooled, with 95% confidence intervals.`,
+  url: pageUrl, license: 'https://creativecommons.org/licenses/by/4.0/', dateModified: asof,
+  creator: { '@type': 'Organization', name: SITE.name, url: new URL(url('/'), Astro.site).href },
+  isBasedOn: 'https://data.sba.gov/dataset/7a-504-foia',
+}];
+---
+<Base title="Franchise SBA loan charge-off rates by lender, compared" description={`For ${similar.length} of ${rows.length} lenders with enough seasoned franchise loans, the charge-off rate can't be told apart from other lenders'. ${lower.length} are clearly lower and ${higher.length} clearly higher. Table with intervals.`} crumbs={[{ name: 'Guides', href: '/guides/' }, { name: 'Franchise loans by lender' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>Franchise SBA loan charge-off rates by lender</h1>
+    <p class="lede">Do franchise loans from some SBA lenders end in charge-off more often than others? For most lenders with enough loans, the record can't be told apart from everyone else's. Some large lenders differ clearly, in both directions.</p>
+
+    <h2>The result</h2>
+    <p>{fmtInt(rows.length)} lenders with a page on this site have at least {minN} seasoned, disbursed franchise-coded SBA 7(a) loans (approved {win}, status as of {fmtDate(asof)}). Together they made {fmtInt(covered)} of the {fmtInt(nat.disbursed)} such loans. Each lender is compared with all other lenders' loans combined, so a large lender is not compared with itself. Overall, {fmtInt(nat.charged_off)} of those {fmtInt(nat.disbursed)} loans were charged off ({fmtRate(franchiseRate)}).</p>
+    <ul>
+      <li><strong>{similar.length}</strong> of {rows.length} lenders: the intervals overlap, so the data does not separate them from other lenders.</li>
+      <li><strong>{lower.length}</strong> have a lower charge-off rate with non-overlapping intervals.</li>
+      <li><strong>{higher.length}</strong> have a higher charge-off rate with non-overlapping intervals.</li>
+    </ul>
+
+    <h2>What this does and does not show</h2>
+    <ul>
+      <li>It is not a measure of a lender's quality or a recommendation. Lenders differ in the brands, industries, loan sizes, states and borrowers they finance, and in the years they were most active; any of these can drive a lender's rate.</li>
+      <li>The lender is the one named on the loan in the SBA file. Loans made by banks that later merged stay under the name recorded at the time.</li>
+      <li>Lenders with fewer than {minN} seasoned franchise loans are left out; their intervals are too wide to compare.</li>
+      <li>A charge-off rate of SBA loans is not a failure rate. See <a href={url('/guides/sba-charge-off-rate/')}>what a charge-off rate is</a>.</li>
+    </ul>
+
+    <h2>Lenders that differ</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Lenders whose franchise-coded charge-off rate differs from other lenders' (non-overlapping 95% intervals), loans approved {win}</caption>
+      <thead><tr><th scope="col">Lender</th><th scope="col" class="num">Seasoned loans</th><th scope="col">Lender rate (95% interval)</th><th scope="col">Other lenders (95% interval)</th><th scope="col">Lender rate is</th></tr></thead>
+      <tbody>
+        {differ.map((r) => (
+          <tr><th scope="row"><a href={url(`/lenders/${r.slug}/`)}>{r.name}</a></th><td class="num">{fmtInt(r.disbursed)}</td><td>{fmtRate(r.rate)} ({fmtInterval(r.rate)})</td><td>{fmtRate(r.rest)} ({fmtInterval(r.rest)})</td><td>{label[r.cmp]}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>All {rows.length} lenders compared</summary>
+    <div class="table-wrap">
+      <table>
+        <caption>Every lender's franchise-coded charge-off rate compared with other lenders'</caption>
+        <thead><tr><th scope="col">Lender</th><th scope="col" class="num">Seasoned loans</th><th scope="col">Lender rate (95% interval)</th><th scope="col">Other lenders (95% interval)</th><th scope="col">Lender rate is</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row"><a href={url(`/lenders/${r.slug}/`)}>{r.name}</a></th><td class="num">{fmtInt(r.disbursed)}</td><td>{fmtRate(r.rate)} ({fmtInterval(r.rate)})</td><td>{fmtRate(r.rest)} ({fmtInterval(r.rest)})</td><td>{label[r.cmp]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="prose">
+    <h2>Method and reuse</h2>
+    <p>Rates are charged-off loans divided by disbursed loans, with Wilson 95% intervals. The comparison rate pools every other lender's seasoned franchise-coded loans. Two rates count as different only when their intervals do not overlap. The figures update with every SBA data refresh. The <a href={url('/methodology/')}>methodology</a>, the <a href={url('/data/')}>downloadable data</a> and the code are public.</p>
+    <p>To cite this page: <code>{citation}</code> The data is CC BY 4.0. This site is independent and is not affiliated with or endorsed by the SBA.</p>
+  </div>
+</Base>
