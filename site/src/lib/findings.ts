@@ -54,8 +54,16 @@ export type StateVsRest = { name: string; slug: string; disbursed: number; charg
 
 /** Each state's seasoned franchise-coded rate compared with all other states' loans pooled (so a large state is not compared with itself). */
 export function statesVsRest(states: any[], national: { disbursed: number; charged_off: number }): StateVsRest[] {
-  return states
-    .filter((s) => s.seasoned?.rate && s.seasoned.disbursed > 0)
+  return vsRest(states.filter((s) => s.seasoned?.rate && s.seasoned.disbursed > 0), national);
+}
+
+/** Lenders with a rated seasoned franchise record (enough loans to rank), each compared with every other lender's loans pooled. */
+export function lendersVsRest(lenders: any[], national: { disbursed: number; charged_off: number }): StateVsRest[] {
+  return vsRest(lenders.filter((l) => l.seasoned?.tier === 'rated' && l.seasoned.rate), national);
+}
+
+function vsRest(items: any[], national: { disbursed: number; charged_off: number }): StateVsRest[] {
+  return items
     .map((s) => {
       const rest = wilsonPct(national.charged_off - s.seasoned.charged_off, national.disbursed - s.seasoned.disbursed);
       return { name: s.name, slug: s.slug, disbursed: s.seasoned.disbursed, charged_off: s.seasoned.charged_off, rate: s.seasoned.rate, rest, cmp: compareRates(s.seasoned.rate, rest) };
@@ -68,4 +76,5 @@ export const FINDINGS = [
   { path: '/guides/how-much-franchise-brands-differ/', title: "How much franchise brands' SBA loan records differ", blurb: 'Most brands with enough loans cannot be told apart from the all-franchise rate.' },
   { path: '/guides/franchise-vs-other-loans-by-industry/', title: 'Franchise-coded and other SBA loans, industry by industry', blurb: 'Where loans coded to a franchise brand were charged off more or less often than other loans in the same industry.' },
   { path: '/guides/franchise-loans-by-state/', title: 'Franchise SBA loan charge-off rates by state', blurb: "Which states' franchise loans differ from the rest of the country." },
+  { path: '/guides/franchise-loans-by-lender/', title: 'Franchise SBA loan charge-off rates by lender', blurb: "Which lenders' franchise loans were charged off clearly more or less often than other lenders'." },
 ];
