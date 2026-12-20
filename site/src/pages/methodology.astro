@@ -4,6 +4,7 @@ import { summary, manifest, programme504, asof, seasonedFrom, seasonedTo, recent
 import { SITE, url } from '../lib/site';
 import { fmtInt, fmtDate, fmtPct, fyRange } from '../lib/format';
 const c = summary.counts, t = summary.thresholds;
+import { FINDINGS } from '../lib/findings';
 ---
 <Base title="Methodology and limits" description="Exactly how Franchise Loan Stats turns the SBA 7(a) loan file into charge-off rates by franchise brand: definitions, cohorts, confidence intervals, brand matching, and what the numbers cannot tell you." crumbs={[{ name: 'Methodology' }]}>
   <div class="prose">
@@ -51,6 +52,7 @@ const c = summary.counts, t = summary.thresholds;
     <p>Industry pages cover every 7(a) loan, franchise or not, grouped by the NAICS industry title in the file. Where a NAICS revision changed a code but kept the title, the codes are combined.</p>
     <p>Where an industry has at least {t.rated_min} seasoned loans with an SBA franchise code and at least {t.rated_min} without one, its page also compares the two groups, each with a 95% interval. A loan counts as franchise-coded when the lender recorded an SBA franchise code and name, so franchised businesses that were not coded are in the other group. We call the franchise-coded rate higher or lower only when the intervals do not overlap. The groups differ in loan size, lender and borrower, so the comparison describes the record and does not show that franchising changes outcomes.</p>
 
+    <p>The same interval rule is used in the finding pages: {FINDINGS.map((f, i) => <>{i ? (i === FINDINGS.length - 1 ? ' and ' : ', ') : ''}<a href={url(f.path)}>{f.title.charAt(0).toLowerCase() + f.title.slice(1)}</a></>)}.</p>
     <h2>What the numbers cannot tell you</h2>
     <ul>
       <li><strong>Not all franchisees are here.</strong> Only franchisees who borrowed through the SBA 7(a) programme appear, and only when the lender filled in the franchise field. That field is completed by lenders, has changed format over the years, and is known to be incomplete. Brands whose owners tend to be well capitalised, or who borrow conventionally, will show few loans.</li>

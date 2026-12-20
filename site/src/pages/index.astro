@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import { rated, brands, industries, lenders, states, summary, asof, franchiseRate, seasonedFrom, seasonedTo, manifest, changeEditions } from '../lib/data';
 import { SITE, url } from '../lib/site';
+import { FINDINGS } from '../lib/findings';
 import { fmtInt, fmtUsd, fmtRate, fmtInterval, fmtDate, fmtPct, fyRange } from '../lib/format';
 const win = fyRange(seasonedFrom, seasonedTo);
 const big = rated.filter((b) => b.seasoned.disbursed >= 100);
@@ -60,6 +61,9 @@ const jsonLd = [
     <div class="card"><strong><a href={url('/data/')}>Download the data</a></strong><p class="small">The full brand table as CSV, free to reuse with a link back. Updated when the SBA publishes.</p></div>
     {changeEditions.length > 0 && <div class="card"><strong><a href={url(`/changes/${changeEditions[0].to}/`)}>What changed this quarter</a></strong><p class="small">New charge-offs, newly rated and new brands since the previous SBA release.</p></div>}
   </div>
+
+  <h2>Findings from the data</h2>
+  <ul>{FINDINGS.map((f) => <li><a href={url(f.path)}>{f.title}</a>. {f.blurb}</li>)}</ul>
 
   <h2>Most-financed brands right now</h2>
   <ul class="pill-list">{popular.map((b) => <li><a href={url(`/brands/${b.slug}/`)}>{b.name}</a></li>)}</ul>
