@@ -65,7 +65,7 @@ for (const p of pages) {
 }
 for (const [t, ps] of titles) if (ps.length > 1) errors.push(`duplicate title "${t}": ${ps.slice(0, 3).join(', ')}`);
 for (const [d, ps] of descs) if (ps.length > 1) errors.push(`duplicate description: ${ps.slice(0, 3).join(', ')}`);
-for (const f of ['sitemap-index.xml', 'robots.txt', 'data/brands-index.json', 'data/franchise-loan-stats-brands.csv', 'favicon.svg', 'og.png', '404.html']) {
+for (const f of ['sitemap-index.xml', 'robots.txt', 'data/brands-index.json', 'data/franchise-loan-stats-brands.csv', 'favicon.svg', 'og.png', '404.html', 'llms.txt']) {
   if (!fs.existsSync(path.join(dist, f))) errors.push(`missing ${f}`);
 }
 // The sitemap lists only pages that may be indexed, and every one of those must be in it.
@@ -80,6 +80,7 @@ if (!sitemapPaths.size) errors.push('sitemap lists no pages');
 for (const p of sitemapPaths) if (noindexPages.has(p)) errors.push(`${p}: noindex page listed in the sitemap`);
 const brandPages = pages.map((p) => path.relative(dist, p)).filter((r) => /^brands\/[^/]+\/index\.html$/.test(r));
 for (const r of brandPages) if (!noindexPages.has(r) && !sitemapPaths.has(r) && !fs.readFileSync(path.join(dist, r), 'utf-8').includes('http-equiv="refresh"')) errors.push(`${r}: indexable brand page missing from the sitemap`);
+if (fs.existsSync(path.join(dist, 'llms.txt')) && /undefined|NaN/.test(fs.readFileSync(path.join(dist, 'llms.txt'), 'utf-8'))) errors.push('llms.txt: rendered undefined/NaN');
 if (pages.length - redirects < 1500) errors.push(`only ${pages.length - redirects} content pages built`);
 
 if (errors.length) {
