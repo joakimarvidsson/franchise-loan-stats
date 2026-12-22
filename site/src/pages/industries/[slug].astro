@@ -43,7 +43,7 @@ const desc = `${fmtPct(s.rate.pct)} of ${fmtInt(s.disbursed)} SBA 7(a) loans to 
     ]} />
     <p class="small muted">Loans approved {win}. A loan is franchise-coded when the lender recorded an SBA franchise code and name; some franchised businesses may be missing a code. The two groups differ in loan size, lender and borrower, so this is not a measure of whether franchising causes a different outcome. <a href={url('/methodology/')}>Methodology</a>.</p>
   </>)}
-  <PartnerSlot placement="industry" />
+  <PartnerSlot placement="industry" slug={i.slug} />
   <h2>Loans by approval year</h2>
   <CohortChart years={years} label={`${i.name}: disbursed SBA 7(a) loans by approval fiscal year and outcome`} />
   <div class="table-wrap"><table>

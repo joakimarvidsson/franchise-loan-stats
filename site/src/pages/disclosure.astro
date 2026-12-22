@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, url } from '../lib/site';
-import { partnersFor } from '../lib/partners';
-const live = ['brand', 'industry', 'lender', 'state', 'calculator'].flatMap((p) => partnersFor(p));
-const names = [...new Set(live.map((p) => p.name))];
+import { livePartners } from '../lib/partners';
+const names = [...new Set(livePartners().map((p) => `${p.name} (${p.relationship === 'sponsor' ? 'paid sponsor' : 'partner link'})`))];
 ---
 <Base title="How this site is funded" description="Franchise Loan Stats discloses every commercial relationship. Statistics are computed from public SBA data and cannot be bought or changed by a sponsor." crumbs={[{ name: 'How this site is funded' }]}>
   <div class="prose">
@@ -18,7 +17,7 @@ const names = [...new Set(live.map((p) => p.name))];
     <h2>What may appear in future</h2>
     <ul>
       <li><strong>Sponsor placements</strong>: a labelled box on relevant pages, paid at a flat rate.</li>
-      <li><strong>Partner links</strong>: a labelled link to a service a reader might need, such as financing or franchise legal review, where the site earns a fee if the reader signs up.</li>
+      <li><strong>Partner links</strong>: a labelled link to a service a reader might need, such as business formation or accounting, where the site earns a fee if the reader signs up.</li>
     </ul>
     <h2>Rules we hold ourselves to</h2>
     <ul>

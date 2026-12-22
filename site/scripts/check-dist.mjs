@@ -22,6 +22,12 @@ const exists = (href) => {
   return fs.existsSync(f) && fs.statSync(f).isFile() ? true : fs.existsSync(path.join(f, 'index.html'));
 };
 
+// A live placement inside its dates must render somewhere: a mistyped page type or slug would sell an unseen ad.
+const buildDay = new Date().toISOString().slice(0, 10);
+const partnersDue = JSON.parse(fs.readFileSync(path.resolve('..', 'partners.json'), 'utf-8')).partners
+  .filter((p) => p.status === 'live' && p.url && (!p.starts || p.starts <= buildDay) && (!p.ends || buildDay <= p.ends));
+const partnersSeen = new Set();
+
 const titles = new Map();
 const descs = new Map();
 let links = 0;
@@ -37,6 +43,7 @@ for (const p of pages) {
     if (exists(refresh[1]) !== true) errors.push(`${rel}: redirect to missing page ${refresh[1]}`);
     continue;
   }
+  for (const m of html.matchAll(/data-ev="partner_click"[^>]*data-label="([^"]+)"/g)) partnersSeen.add(m[1]);
   if (/<meta name="robots" content="noindex"/.test(html)) noindexPages.add(rel);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
@@ -63,6 +70,7 @@ for (const p of pages) {
     try { JSON.parse(m[1]); } catch { errors.push(`${rel}: invalid JSON-LD`); }
   }
 }
+for (const p of partnersDue) if (!partnersSeen.has(p.id)) errors.push(`partners.json: ${p.id} is live but appears on no page`);
 for (const [t, ps] of titles) if (ps.length > 1) errors.push(`duplicate title "${t}": ${ps.slice(0, 3).join(', ')}`);
 for (const [d, ps] of descs) if (ps.length > 1) errors.push(`duplicate description: ${ps.slice(0, 3).join(', ')}`);
 for (const f of ['sitemap-index.xml', 'robots.txt', 'data/brands-index.json', 'data/franchise-loan-stats-brands.csv', 'favicon.svg', 'og.png', '404.html', 'llms.txt']) {

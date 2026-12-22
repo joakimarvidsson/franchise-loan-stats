@@ -26,7 +26,7 @@ const desc = lenderDescription(l, win, lenders);
     <div class="card"><div class="k">Loans, last 5 fiscal years</div><div class="v">{fmtInt(a.loans_recent)}</div></div>
     <div class="card"><div class="k">Median loan, last 5 fiscal years</div><div class="v">{fmtUsd(a.median_loan_recent)}</div><div class="s">all 7(a) loans</div></div>
   </div>
-  <PartnerSlot placement="lender" />
+  <PartnerSlot placement="lender" slug={l.slug} />
   <h2>Franchise brands {l.name} has financed most</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Brand</th><th>Loans</th><th>Total approved</th></tr></thead>

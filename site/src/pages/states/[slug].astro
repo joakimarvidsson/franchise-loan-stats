@@ -21,7 +21,7 @@ const desc = `${fmtInt(s.loans)} franchise-coded SBA 7(a) loans were made in ${s
     <div class="card"><div class="k">Charged off, {swin}</div><div class="v">{fmtRate(s.seasoned.rate)}</div><div class="s">{s.seasoned.rate ? `95% interval ${fmtInterval(s.seasoned.rate)}` : 'too few loans'}</div></div>
   </div>
   {s.seasoned.rate && <RateBars rows={[{ label: `${s.name} franchise loans`, rate: s.seasoned.rate, n: s.seasoned.disbursed, me: true }, { label: 'All franchise-coded loans, U.S.', rate: franchiseRate, n: summary.franchise.seasoned.disbursed }]} />}
-  <PartnerSlot placement="state" />
+  <PartnerSlot placement="state" slug={s.slug} />
   <h2>Most-financed franchise brands in {s.name}</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Brand</th><th>Loans in {s.name}</th><th>National charge-off rate</th><th>95% interval</th></tr></thead>
