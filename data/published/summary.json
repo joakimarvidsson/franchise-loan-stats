@@ -54,7 +54,7 @@
   "brand_pages": 1342,
   "brands_rated": 330,
   "brands_with_loans": 6990,
-  "directory_brands": 2697,
+  "directory_brands": 2730,
   "industry_pages": 347,
   "lender_pages": 170,
   "loans_franchise": 157028,
@@ -63,6 +63,126 @@
   "unparsed_rows": 0
  },
  "directory_recent": [
+  {
+   "code": "S9104",
+   "listed_since": "2026-12-22",
+   "name": "2941 Street Food",
+   "slug": null
+  },
+  {
+   "code": "S9114",
+   "listed_since": "2026-12-22",
+   "name": "Bango Bowls",
+   "slug": null
+  },
+  {
+   "code": "S9118",
+   "listed_since": "2026-12-22",
+   "name": "Bun Mee",
+   "slug": null
+  },
+  {
+   "code": "S9102",
+   "listed_since": "2026-12-22",
+   "name": "CoffeeNow",
+   "slug": null
+  },
+  {
+   "code": "S9112",
+   "listed_since": "2026-12-22",
+   "name": "Costa Oil",
+   "slug": null
+  },
+  {
+   "code": "S9109",
+   "listed_since": "2026-12-22",
+   "name": "Embarcadero 41",
+   "slug": null
+  },
+  {
+   "code": "S9103",
+   "listed_since": "2026-12-22",
+   "name": "Fixoid",
+   "slug": null
+  },
+  {
+   "code": "S9107",
+   "listed_since": "2026-12-22",
+   "name": "Gentle Giant Care",
+   "slug": null
+  },
+  {
+   "code": "S9120",
+   "listed_since": "2026-12-22",
+   "name": "Hardwood Hustle",
+   "slug": null
+  },
+  {
+   "code": "S9117",
+   "listed_since": "2026-12-22",
+   "name": "Mane Techniques",
+   "slug": null
+  },
+  {
+   "code": "S9108",
+   "listed_since": "2026-12-22",
+   "name": "Mazala Pizza",
+   "slug": null
+  },
+  {
+   "code": "S9116",
+   "listed_since": "2026-12-22",
+   "name": "Mo'Tail & Spaw",
+   "slug": null
+  },
+  {
+   "code": "S9106",
+   "listed_since": "2026-12-22",
+   "name": "New Life Assisted Living",
+   "slug": null
+  },
+  {
+   "code": "S9121",
+   "listed_since": "2026-12-22",
+   "name": "On A Roll",
+   "slug": null
+  },
+  {
+   "code": "S9113",
+   "listed_since": "2026-12-22",
+   "name": "Pazin & Myers, Inc (PSX – 76 fuel) Branded Marketer",
+   "slug": null
+  },
+  {
+   "code": "S9119",
+   "listed_since": "2026-12-22",
+   "name": "THB Bagelry & Deli",
+   "slug": null
+  },
+  {
+   "code": "S9115",
+   "listed_since": "2026-12-22",
+   "name": "The Flipping Egg",
+   "slug": null
+  },
+  {
+   "code": "S9110",
+   "listed_since": "2026-12-22",
+   "name": "The Green Table Restaurant",
+   "slug": null
+  },
+  {
+   "code": "S9105",
+   "listed_since": "2026-12-22",
+   "name": "The Kati Roll Company",
+   "slug": null
+  },
+  {
+   "code": "S9111",
+   "listed_since": "2026-12-22",
+   "name": "Whats in the Bowl",
+   "slug": null
+  },
   {
    "code": "S9099",
    "listed_since": "2026-12-04",
@@ -301,126 +421,6 @@
    "code": "S9040",
    "listed_since": "2026-11-10",
    "name": "Chickn Dipn",
-   "slug": null
-  },
-  {
-   "code": "S9045",
-   "listed_since": "2026-11-10",
-   "name": "Cluck Clucks",
-   "slug": null
-  },
-  {
-   "code": "S9054",
-   "listed_since": "2026-11-10",
-   "name": "DOGPerfect",
-   "slug": null
-  },
-  {
-   "code": "S9056",
-   "listed_since": "2026-11-10",
-   "name": "Epic Septic",
-   "slug": null
-  },
-  {
-   "code": "S9049",
-   "listed_since": "2026-11-10",
-   "name": "Ervexia Occupational Health",
-   "slug": null
-  },
-  {
-   "code": "S9052",
-   "listed_since": "2026-11-10",
-   "name": "Fluffy Fluffy Cafe",
-   "slug": null
-  },
-  {
-   "code": "S9042",
-   "listed_since": "2026-11-10",
-   "name": "Grace Integrated",
-   "slug": null
-  },
-  {
-   "code": "S9062",
-   "listed_since": "2026-11-10",
-   "name": "HWQ Realty",
-   "slug": null
-  },
-  {
-   "code": "S9047",
-   "listed_since": "2026-11-10",
-   "name": "Jones' Shakes",
-   "slug": null
-  },
-  {
-   "code": "S9059",
-   "listed_since": "2026-11-10",
-   "name": "Just You Fitness",
-   "slug": null
-  },
-  {
-   "code": "S9043",
-   "listed_since": "2026-11-10",
-   "name": "Karak House Coffee Co",
-   "slug": null
-  },
-  {
-   "code": "S9053",
-   "listed_since": "2026-11-10",
-   "name": "Karie Anne's Frozen Desserts",
-   "slug": null
-  },
-  {
-   "code": "S9063",
-   "listed_since": "2026-11-10",
-   "name": "King of Pops",
-   "slug": null
-  },
-  {
-   "code": "S9061",
-   "listed_since": "2026-11-10",
-   "name": "Lviv Croissants",
-   "slug": null
-  },
-  {
-   "code": "S9051",
-   "listed_since": "2026-11-10",
-   "name": "OCC Apparel",
-   "slug": null
-  },
-  {
-   "code": "S9041",
-   "listed_since": "2026-11-10",
-   "name": "P3 Recovery",
-   "slug": null
-  },
-  {
-   "code": "S9058",
-   "listed_since": "2026-11-10",
-   "name": "Replay Sports Cards",
-   "slug": null
-  },
-  {
-   "code": "S9048",
-   "listed_since": "2026-11-10",
-   "name": "Soccer Buddies",
-   "slug": null
-  },
-  {
-   "code": "S9050",
-   "listed_since": "2026-11-10",
-   "name": "Story Time Chess",
-   "slug": null
-  },
-  {
-   "code": "S9060",
-   "listed_since": "2026-11-10",
-   "name": "True Society",
-   "slug": null
-  },
-  {
-   "code": "S9046",
-   "listed_since": "2026-11-10",
-   "name": "Twisted Egg Shack",
    "slug": null
   }
  ],

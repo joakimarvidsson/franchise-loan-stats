@@ -1,11 +1,11 @@
 {
  "asof": "2026-09-30",
- "built_at": "2026-12-20T09:33:57Z",
+ "built_at": "2026-12-22T20:45:15Z",
  "counts": {
   "brand_pages": 1342,
   "brands_rated": 330,
   "brands_with_loans": 6990,
-  "directory_brands": 2697,
+  "directory_brands": 2730,
   "industry_pages": 347,
   "lender_pages": 170,
   "loans_franchise": 157028,
@@ -15,9 +15,9 @@
  },
  "fingerprint": {
   "directory": [
-   "Franchise Directory Dec 4 2026.xlsx",
-   303621,
-   "9b75706fc16462cd5420dadbe4155f3e"
+   "Franchise-Directory-Dec-22-2026.xlsx",
+   306817,
+   "bfa027823b63193611351b7d46cdfa48"
   ],
   "loans": [
    [
@@ -48,11 +48,11 @@
  },
  "sources": {
   "directory": {
-   "bytes": 303621,
-   "etag": "9b75706fc16462cd5420dadbe4155f3e",
-   "last_modified": "Tue, 15 Dec 2026 01:45:45 GMT",
-   "name": "Franchise Directory Dec 4 2026.xlsx",
-   "url": "https://cdn.www.sba.gov/app/uploads/2026/12/14204544/Franchise%20Directory%20Dec%204%202026.xlsx?download=1"
+   "bytes": 306817,
+   "etag": "bfa027823b63193611351b7d46cdfa48",
+   "last_modified": "Tue, 22 Dec 2026 16:40:26 GMT",
+   "name": "Franchise-Directory-Dec-22-2026.xlsx",
+   "url": "https://cdn.www.sba.gov/app/uploads/2017/10/22114025/Franchise-Directory-Dec-22-2026.xlsx?download=1"
   },
   "directory_landing": "https://www.sba.gov/document/support-sba-franchise-directory",
   "loans": [
