@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { brands, seasonedFrom, seasonedTo, franchiseRate, asof } from '../lib/data';
+import PartnerSlot from '../components/PartnerSlot.astro';
 import { url } from '../lib/site';
 import { fmtDate, fyRange, fmtPct } from '../lib/format';
 const win = fyRange(seasonedFrom, seasonedTo);
@@ -16,6 +17,7 @@ const win = fyRange(seasonedFrom, seasonedTo);
   </div>
   <div id="cmp-out"><p class="muted">No brands selected yet. Try <a href="?b=subway,jimmy-johns,jersey-mikes-subs,firehouse-subs">four sandwich chains</a> or <a href="?b=anytime-fitness,club-pilates,orange-theory-fitness,planet-fitness">four fitness brands</a>.</p></div>
   <p class="small muted">Rates are the share of disbursed SBA 7(a) loans approved in {win} that were later charged off; all franchise-coded loans: {fmtPct(franchiseRate.pct)}. Differences between brands whose intervals overlap are not reliable. <a href={url('/methodology/')}>Methodology</a>.</p>
+  <PartnerSlot placement="compare" />
   <script is:inline>
     (function () {
       var box = document.getElementById('cmp'), out = document.getElementById('cmp-out'), q = document.getElementById('cmp-q');

@@ -1,12 +1,12 @@
 ---
 import { partnersFor } from '../lib/partners';
 import { url } from '../lib/site';
-interface Props { placement: string; }
-const offers = partnersFor(Astro.props.placement);
+interface Props { placement: string; slug?: string; }
+const offers = partnersFor(Astro.props.placement, Astro.props.slug);
 ---
 {offers.map((p) => (
   <aside class="partner">
-    <div class="label">{p.relationship === 'sponsor' ? 'Sponsor' : 'Partner link'} · <a href={url('/disclosure/')}>we may earn a fee</a></div>
+    <div class="label">{p.relationship === 'sponsor' ? 'Sponsor' : 'Partner link'} · <a href={url('/disclosure/')}>{p.relationship === 'sponsor' ? 'paid placement' : 'we may earn a fee'}</a></div>
     <strong>{p.headline}</strong>
     <p class="small">{p.body}</p>
     <a class="btn" href={p.url} rel="sponsored noopener" data-ev="partner_click" data-kind={p.relationship} data-label={p.id}>{p.cta}</a>
