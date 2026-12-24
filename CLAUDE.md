@@ -69,6 +69,22 @@ node scripts/smoke.mjs                       # checks production serves this che
   `scripts/smoke.mjs`; `SITE_URL` and `BASE_PATH` override the first two. The custom domain itself is a
   GitHub Pages repository setting, and DNS is at Cloudflare (apex A/AAAA and `www` CNAME, DNS-only).
 
+## Free checks instead of paid GitHub Actions
+
+Standing rule from Jo (the owner), from 25 December 2026, in Jo's words. Where another instruction in this file
+says CI must be green, read it together with this rule.
+
+> Don't use paid GitHub Actions where a free option exists.
+>
+> The paid check workflow in this repo is switched off on purpose. Don't switch it back on, and don't add
+> workflows that use GitHub-hosted runners.
+>
+> Wherever your instructions say CI must be green, do this instead: run every command in the repo's check
+> workflow in this session or on my own machines, on the exact pull request commit merged with the latest main.
+> Record the commands and results in the pull request, and merge only if all pass. If this repo's own guardrails
+> require a green GitHub check, they still win: leave the pull request open and list it as ready. Never weaken a
+> check. If one can't run free, tell me which.
+
 ## When something breaks
 
 - Refresh failed: the previous snapshot stays live by design. Read the last line of
