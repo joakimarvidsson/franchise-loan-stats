@@ -1,15 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PartnerSlot from '../../components/PartnerSlot.astro';
-import { lenders, asof, stateByCode } from '../../lib/data';
+import { lenders, asof, stateByCode, summary, franchiseRate } from '../../lib/data';
+import { lenderRecord } from '../../lib/findings';
 import { url } from '../../lib/site';
-import { fmtInt, fmtUsd, fmtDate, fyRange } from '../../lib/format';
-import { STATE_NAMES, lenderTitle, lenderDescription } from '../../lib/text';
+import { fmtInt, fmtUsd, fmtDate, fyRange, fmtPct, fmtInterval } from '../../lib/format';
+import { STATE_NAMES, lenderTitle, lenderDescription, comparePhrase } from '../../lib/text';
 export function getStaticPaths() { return lenders.map((l) => ({ params: { slug: l.slug }, props: { l } })); }
 const { l } = Astro.props;
 const f = l.franchise, a = l.all;
 const win = fyRange(l.window_from_fy, l.window_to_fy);
 const desc = lenderDescription(l, win, lenders);
+const rec = lenderRecord(l, summary.franchise.seasoned);
+const sw = rec ? fyRange(rec.seasoned.from_fy, rec.seasoned.to_fy) : '';
 ---
 <Base title={lenderTitle(l, lenders)} bareTitle description={desc} crumbs={[{ name: 'Lenders', href: '/lenders/' }, { name: l.name }]}>
   <h1>{l.name}: SBA 7(a) loans and franchise lending</h1>
@@ -26,6 +29,12 @@ const desc = lenderDescription(l, win, lenders);
     <div class="card"><div class="k">Loans, last 5 fiscal years</div><div class="v">{fmtInt(a.loans_recent)}</div></div>
     <div class="card"><div class="k">Median loan, last 5 fiscal years</div><div class="v">{fmtUsd(a.median_loan_recent)}</div><div class="s">all 7(a) loans</div></div>
   </div>
+  {rec && (
+    <>
+      <h2>Charge-off record of {l.name}'s franchise loans</h2>
+      <p>Of the {fmtInt(rec.seasoned.disbursed)} franchise-coded SBA 7(a) loans {l.name} made in {sw} and disbursed, {fmtInt(rec.seasoned.charged_off)} {rec.seasoned.charged_off === 1 ? 'was' : 'were'} later charged off: {fmtPct(rec.seasoned.rate.pct)} (95% interval {fmtInterval(rec.seasoned.rate)}).{rec.vs ? <> That is {comparePhrase(rec.vs.cmp)} the {fmtPct(rec.vs.rest.pct)} rate (interval {fmtInterval(rec.vs.rest)}) for all other lenders' franchise-coded loans in the same period.</> : <> With fewer than 30 loans the estimate is rough, so it is not compared with other lenders.</>} {!rec.vs && <>The all-lender franchise rate for the period is {fmtPct(franchiseRate.pct)}.</>} Rates differ for many reasons besides the lender, including the brands, industries and years financed; this is not a rating of the lender. See <a href={url('/guides/franchise-loans-by-lender/')}>all lenders compared</a> and <a href={url('/guides/sba-charge-off-rate/')}>what a charge-off rate is</a>.</p>
+    </>
+  )}
   <PartnerSlot placement="lender" slug={l.slug} />
   <h2>Franchise brands {l.name} has financed most</h2>
   <div class="table-wrap"><table>

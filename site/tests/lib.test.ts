@@ -213,7 +213,7 @@ describe('states compared with the rest of the country', () => {
   });
 });
 
-import { lendersVsRest } from '../src/lib/findings';
+import { lendersVsRest, lenderRecord } from '../src/lib/findings';
 import { lenders as allLenders } from '../src/lib/data';
 
 describe('lenders compared with other lenders', () => {
@@ -228,5 +228,21 @@ describe('lenders compared with other lenders', () => {
     const rows = lendersVsRest(allLenders, sum0.franchise.seasoned);
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.every((r) => r.disbursed >= 30)).toBe(true);
+  });
+});
+
+describe('lender record', () => {
+  const nat = { disbursed: 2200, charged_off: 202 };
+  const mk = (tier: string, d: number, co: number) => ({ name: 'x', slug: 'x', seasoned: { tier, disbursed: d, charged_off: co, rate: d >= 10 ? wilsonPct(co, d) : null } });
+  it('compares only rated lenders', () => {
+    expect(lenderRecord(mk('rated', 200, 2), nat)?.vs?.cmp).toBe('lower');
+    expect(lenderRecord(mk('limited', 20, 10), nat)?.vs).toBeNull();
+  });
+  it('reports no rate below 10 loans', () => {
+    expect(lenderRecord(mk('insufficient', 5, 1), nat)).toBeNull();
+  });
+  it('covers every lender with a rate in the published data', () => {
+    const n = allLenders.filter((l: any) => lenderRecord(l, sum0.franchise.seasoned)).length;
+    expect(n).toBe(allLenders.filter((l: any) => l.seasoned?.rate).length);
   });
 });
