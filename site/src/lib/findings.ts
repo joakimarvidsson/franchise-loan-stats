@@ -62,6 +62,14 @@ export function lendersVsRest(lenders: any[], national: { disbursed: number; cha
   return vsRest(lenders.filter((l) => l.seasoned?.tier === 'rated' && l.seasoned.rate), national);
 }
 
+/** One lender's seasoned franchise record and, when rated (30+ loans), its comparison with every other lender's loans pooled. */
+export function lenderRecord(l: any, national: { disbursed: number; charged_off: number }): { seasoned: any; vs: StateVsRest | null } | null {
+  const s = l?.seasoned;
+  if (!s || !s.rate) return null;
+  const vs = s.tier === 'rated' ? vsRest([l], national)[0] : null;
+  return { seasoned: s, vs };
+}
+
 function vsRest(items: any[], national: { disbursed: number; charged_off: number }): StateVsRest[] {
   return items
     .map((s) => {
